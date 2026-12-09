@@ -79,21 +79,22 @@ export default function TalkPanel({
   };
 
   return (
-    <div className="bg-white border border-emerald-200 rounded-xl p-4 shadow-sm space-y-2">
-      <span className="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center space-x-1.5">
-        <MessageCircleQuestion className="h-4 w-4" />
+    <div className="card border-brand-200 p-4 space-y-2">
+      <span className="eyebrow text-brand-900 flex items-center space-x-1.5">
+        <MessageCircleQuestion aria-hidden="true" className="h-4 w-4" />
         <span>Talk to the dashboard — sawal puchein, jawab suniye</span>
       </span>
       <div className="flex flex-col sm:flex-row sm:items-center gap-3">
         <button
+          type="button"
           onClick={handleTalk}
           disabled={!recognitionSupported() || listening}
-          className="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-50 flex items-center space-x-1.5"
+          className="btn-primary text-xs"
         >
-          <Mic className="h-4 w-4" />
+          <Mic aria-hidden="true" className="h-4 w-4" />
           <span>{listening ? 'Listening…' : '🎙️ Talk — bolkar puchein'}</span>
         </button>
-        <span className="text-[11px] text-stone-600">
+        <span className="text-[11px] text-ink-muted">
           {note ||
             'Try: yield • barish • paani kab du? • keet ka khatra • 2024 me actual kitna tha? — English, Hindi ya Telugu me.'}
         </span>
@@ -101,30 +102,35 @@ export default function TalkPanel({
       <form onSubmit={handleAsk} className="flex items-center gap-2">
         <input
           type="text"
+          name="question"
+          autoComplete="off"
+          aria-label="Type your question"
           value={typed}
           onChange={(e) => setTyped(e.target.value)}
           placeholder="Ya yahan likhkar puchein — e.g. Ludhiana me is saal kitni paidavaar hogi?"
-          className="flex-1 bg-stone-50 border border-stone-300 rounded-lg px-3 py-2 text-xs text-stone-900 focus:bg-white focus:ring-2 focus:ring-emerald-600"
+          className="field flex-1 text-xs"
         />
         <button
           type="submit"
-          className="px-3 py-2 rounded-lg text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800 flex items-center space-x-1.5 shrink-0"
+          className="btn-primary shrink-0 text-xs"
         >
-          <Send className="h-3.5 w-3.5" />
+          <Send aria-hidden="true" className="h-3.5 w-3.5" />
           <span>Puchein</span>
         </button>
       </form>
-      {heard && (
-        <p className="text-xs text-stone-700">
-          <strong>You asked:</strong> “{heard}”
-        </p>
-      )}
-      {answer && (
-        <p className="text-xs text-stone-800 bg-emerald-50 border border-emerald-100 rounded-lg p-2.5 flex items-start space-x-1.5">
-          <Volume2 className="h-3.5 w-3.5 shrink-0 mt-0.5 text-emerald-700" />
-          <span>{answer}</span>
-        </p>
-      )}
+      <div aria-live="polite" className="space-y-2 empty:hidden">
+        {heard && (
+          <p className="text-xs text-ink-soft">
+            <strong>You asked:</strong> “{heard}”
+          </p>
+        )}
+        {answer && (
+          <p className="text-xs text-ink bg-brand-50 border border-brand-100 rounded-lg p-2.5 flex items-start space-x-1.5">
+            <Volume2 aria-hidden="true" className="h-3.5 w-3.5 shrink-0 mt-0.5 text-brand-700" />
+            <span>{answer}</span>
+          </p>
+        )}
+      </div>
     </div>
   );
 }

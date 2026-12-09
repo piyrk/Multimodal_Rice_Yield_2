@@ -26,7 +26,7 @@ export default function AboutPage({ onNavigate }) {
       </div>
 
       {/* 1. Research Objective & Central Hypothesis */}
-      <section className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="card sm:p-8 space-y-4">
         <h2 className="text-xl font-bold text-stone-900">1. Research Objective &amp; Hypothesis</h2>
         <div className="p-4 bg-stone-50 border border-stone-200 rounded-lg text-sm text-stone-800 font-mono leading-relaxed">
           &ldquo;Can integrating satellite, weather, soil, and historical agricultural information improve rice-yield prediction, and how does a multimodal deep-learning architecture compare with strong traditional machine-learning baselines?&rdquo;
@@ -37,7 +37,7 @@ export default function AboutPage({ onNavigate }) {
       </section>
 
       {/* 2. Model Architecture Visual */}
-      <section className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 shadow-sm space-y-6">
+      <section className="card sm:p-8 space-y-6">
         <h2 className="text-xl font-bold text-stone-900">2. Multimodal Fusion Architecture</h2>
         <p className="text-sm text-stone-600 leading-relaxed">
           Rather than naively concatenating raw heterogeneous features, <strong>ClimateRice-FusionNet</strong> routes each domain into dedicated representation encoders before computing dynamic cross-modal attention weights. The diagram below shows the <strong>deployed</strong> observational model.
@@ -119,9 +119,9 @@ export default function AboutPage({ onNavigate }) {
       </section>
 
       {/* 3. Dataset & Academic Limitations */}
-      <section className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="card sm:p-8 space-y-4">
         <div className="flex items-center space-x-2 text-stone-900 font-bold text-xl">
-          <ShieldAlert className="h-5 w-5 text-amber-600" />
+          <ShieldAlert aria-hidden="true" className="h-5 w-5 text-amber-600" />
           <h2>3. Dataset Provenance, Observational Upgrade &amp; Limitations</h2>
         </div>
 
@@ -158,7 +158,7 @@ export default function AboutPage({ onNavigate }) {
       </section>
 
       {/* 4. Geographic Scope: Andhra Pradesh Delta Origin & Pan-India Benchmark */}
-      <section className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="card sm:p-8 space-y-4">
         <h2 className="text-xl font-bold text-stone-900">4. Geographic Focus &amp; Generalization Strategy</h2>
         <div className="space-y-3 text-xs sm:text-sm text-stone-600 leading-relaxed">
           <p>
@@ -171,7 +171,7 @@ export default function AboutPage({ onNavigate }) {
       </section>
 
       {/* 5. Project Team & Academic Guidance */}
-      <section className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 shadow-sm space-y-6">
+      <section className="card sm:p-8 space-y-6">
         <div className="border-b border-stone-100 pb-3">
           <h2 className="text-xl font-bold text-stone-900">5. Project Team &amp; Academic Supervision</h2>
           <p className="text-xs sm:text-sm text-stone-500 mt-1">
@@ -216,7 +216,7 @@ export default function AboutPage({ onNavigate }) {
       </section>
 
       {/* 6. Technology Stack */}
-      <section className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 shadow-sm space-y-4">
+      <section className="card sm:p-8 space-y-4">
         <h2 className="text-xl font-bold text-stone-900">6. Technology Stack</h2>
         <div className="divide-y divide-stone-100">
           {techStack.map((t, idx) => (
@@ -232,18 +232,18 @@ export default function AboutPage({ onNavigate }) {
       <div className="text-center pt-2 space-x-3">
         <button
           onClick={() => onNavigate('predict')}
-          className="inline-flex items-center space-x-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold px-6 py-2.5 rounded-lg shadow-sm transition-colors text-sm"
+          className="btn-primary"
         >
           <span>Open Prediction Studio</span>
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight aria-hidden="true" className="h-4 w-4" />
         </button>
         <a
           href="https://github.com/piyrk/Multimodal_Rice_Yield_2"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center space-x-2 bg-white hover:bg-stone-50 text-stone-800 font-semibold px-6 py-2.5 rounded-lg shadow-sm transition-colors text-sm border border-stone-300"
+          className="btn-secondary"
         >
-          <GitBranch className="h-4 w-4" />
+          <GitBranch aria-hidden="true" className="h-4 w-4" />
           <span>View Source on GitHub</span>
         </a>
       </div>

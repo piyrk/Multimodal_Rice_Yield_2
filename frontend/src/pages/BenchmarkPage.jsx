@@ -53,7 +53,7 @@ export default function BenchmarkPage() {
       {/* Header */}
       <div>
         <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-          <Layers className="h-3.5 w-3.5" />
+          <Layers aria-hidden="true" className="h-3.5 w-3.5" />
           <span>Dual Empirical Evaluation (Observational + Calibrated Benchmark)</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mt-2">
@@ -71,7 +71,7 @@ export default function BenchmarkPage() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-emerald-200/80 pb-4">
           <div className="flex items-center space-x-3">
             <div className="h-10 w-10 rounded-xl bg-emerald-700 text-white flex items-center justify-center shadow-xs">
-              <Database className="h-5 w-5" />
+              <Database aria-hidden="true" className="h-5 w-5" />
             </div>
             <div>
               <span className="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider">
@@ -129,7 +129,7 @@ export default function BenchmarkPage() {
       </div>
 
       {/* Extended Observational Panel (recorded yields to 2024) */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm">
+      <div className="card space-y-4">
         <div>
           <span className="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider">
             Extended Observational Panel — Recorded Yields to 2024 (N = 427)
@@ -188,10 +188,10 @@ export default function BenchmarkPage() {
       </div>
 
       {/* Hypothesis Confirmation Card (Benchmark) */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm">
+      <div className="card space-y-4">
         <div className="flex items-center space-x-3">
           <div className="h-10 w-10 rounded-xl bg-stone-100 text-emerald-700 flex items-center justify-center border border-stone-200">
-            <Award className="h-5 w-5" />
+            <Award aria-hidden="true" className="h-5 w-5" />
           </div>
           <div>
             <span className="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider">
@@ -229,7 +229,7 @@ export default function BenchmarkPage() {
       </div>
 
       {/* Feature Ablation Chart */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-4 shadow-sm">
+      <div className="card space-y-4">
         <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-1">
           <div>
             <h3 className="text-base font-bold text-stone-900">
@@ -260,7 +260,7 @@ export default function BenchmarkPage() {
       {/* Dual Ablation Tables Grid */}
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Table 1 */}
-        <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-4 shadow-sm">
+        <div className="card space-y-4">
           <div>
             <h3 className="text-sm font-bold text-stone-900">
               1. Modality Ablation — XGBoost (calibrated benchmark, N=504)
@@ -292,7 +292,7 @@ export default function BenchmarkPage() {
         </div>
 
         {/* Table 2 */}
-        <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-4 shadow-sm">
+        <div className="card space-y-4">
           <div>
             <h3 className="text-sm font-bold text-stone-900">
               2. Modality Ablation — FusionNet (calibrated benchmark, N=504)
@@ -325,7 +325,7 @@ export default function BenchmarkPage() {
       </div>
 
       {/* Model Family Benchmarks */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-4 shadow-sm">
+      <div className="card space-y-4">
         <div className="flex justify-between items-center">
           <div>
             <h3 className="text-sm font-bold text-stone-900">
@@ -366,7 +366,7 @@ export default function BenchmarkPage() {
 
         <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 text-xs text-stone-700 space-y-1.5 leading-relaxed">
           <div className="font-bold text-stone-900 flex items-center space-x-1.5">
-            <Scale className="h-4 w-4 text-emerald-700" />
+            <Scale aria-hidden="true" className="h-4 w-4 text-emerald-700" />
             <span>Scientific Model Selection Analysis</span>
           </div>
           <p>

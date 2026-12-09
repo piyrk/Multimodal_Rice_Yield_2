@@ -659,7 +659,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
         </div>
 
         {/* Quick Presets */}
-        <div className="bg-white border border-stone-200 rounded-xl p-4 shadow-sm space-y-2">
+        <div className="card p-4 space-y-2">
           <div className="flex items-center justify-between">
             <div className="text-xs font-semibold text-stone-700 uppercase tracking-wider">
               Quick Scenario Presets
@@ -684,7 +684,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                 >
                   <div className="font-semibold text-stone-900 flex items-center justify-between">
                     <span>{preset.name}</span>
-                    {isActive && <CheckCircle className="h-3 w-3 text-emerald-700 shrink-0" />}
+                    {isActive && <CheckCircle aria-hidden="true" className="h-3 w-3 text-emerald-700 shrink-0" />}
                   </div>
                   <div className="text-[11px] text-stone-500 line-clamp-2 mt-0.5">{preset.desc}</div>
                 </button>
@@ -725,7 +725,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                 >
                   <div className="font-semibold text-stone-900 flex items-center justify-between">
                     <span>Kharif {year} {year <= 2024 ? 'Recorded Season' : inProgress ? 'Current-Season Estimate' : 'Season Estimate'}</span>
-                    {isActive && <CheckCircle className="h-3 w-3 text-amber-700 shrink-0" />}
+                    {isActive && <CheckCircle aria-hidden="true" className="h-3 w-3 text-amber-700 shrink-0" />}
                   </div>
                   <div className="text-[11px] text-stone-500 line-clamp-1 mt-0.5">
                     {inProgress
@@ -738,7 +738,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
           </div>
           {seasonEstimateYear && (
             <div className="flex items-start space-x-2 text-[11px] text-amber-900 bg-amber-100/60 border border-amber-200 rounded-lg p-2.5">
-              <AlertTriangle className="h-3.5 w-3.5 mt-0.5 shrink-0" />
+              <AlertTriangle aria-hidden="true" className="h-3.5 w-3.5 mt-0.5 shrink-0" />
               <span>
                 {seasonEstimateYear <= 2024 ? (
                   <>Measured inputs loaded for <strong>{formData.district_name}, Kharif {seasonEstimateYear}</strong>.
@@ -760,7 +760,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
       {/* Main Two-Column Layout */}
       <div className="grid lg:grid-cols-12 gap-8 items-start">
         {/* LEFT PANEL: Inputs (7 cols) */}
-        <div className="lg:col-span-7 bg-white border border-stone-200 rounded-xl p-5 sm:p-6 shadow-sm space-y-6">
+        <div className="lg:col-span-7 card sm:p-6 space-y-6">
           <div className="flex items-center justify-between border-b border-stone-100 pb-3">
             <div>
               <h2 className="text-lg font-bold text-stone-900">Prediction Inputs</h2>
@@ -771,7 +771,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
               onClick={() => handleReset()}
               className="inline-flex items-center space-x-1 text-xs text-stone-600 hover:text-stone-900 px-2.5 py-1.5 rounded border border-stone-200 hover:bg-stone-50 cursor-pointer"
             >
-              <RotateCcw className="h-3 w-3" />
+              <RotateCcw aria-hidden="true" className="h-3 w-3" />
               <span>Reset</span>
             </button>
           </div>
@@ -791,7 +791,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                   <select
                     value={formData.state_name}
                     onChange={(e) => handleStateChange(e.target.value)}
-                    className="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-stone-900 focus:bg-white focus:ring-2 focus:ring-emerald-600 text-xs font-semibold cursor-pointer"
+                    className="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-stone-900 focus:bg-white focus:ring-2 focus:ring-brand-600 text-xs font-semibold cursor-pointer"
                   >
                     {availableStates.map((st) => (
                       <option key={st} value={st}>
@@ -806,7 +806,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                     value={formData.district_name}
                     onChange={(e) => handleDistrictChange(e.target.value)}
                     disabled={profileLoading}
-                    className="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-stone-900 focus:bg-white focus:ring-2 focus:ring-emerald-600 text-xs cursor-pointer font-semibold disabled:opacity-60"
+                    className="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-stone-900 focus:bg-white focus:ring-2 focus:ring-brand-600 text-xs cursor-pointer font-semibold disabled:opacity-60"
                   >
                     {availableStates.map((st) => (
                       <optgroup key={st} label={st}>
@@ -824,7 +824,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                   <select
                     value={formData.season}
                     onChange={(e) => handleSeasonChange(e.target.value)}
-                    className="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-stone-900 focus:bg-white focus:ring-2 focus:ring-emerald-600 text-xs font-medium cursor-pointer"
+                    className="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-stone-900 focus:bg-white focus:ring-2 focus:ring-brand-600 text-xs font-medium cursor-pointer"
                   >
                     <option value="Kharif">Kharif (Monsoon)</option>
                     <option value="Rabi">Rabi (Winter — Unsupported)</option>
@@ -839,7 +839,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                     value={formData.crop_year}
                     onChange={(e) => handleYearChange(e.target.value)}
                     disabled={formData.season === 'Rabi'}
-                    className="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-stone-900 focus:bg-white focus:ring-2 focus:ring-emerald-600 text-xs font-medium cursor-pointer disabled:opacity-60"
+                    className="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-stone-900 focus:bg-white focus:ring-2 focus:ring-brand-600 text-xs font-medium cursor-pointer disabled:opacity-60"
                   >
                     <option value={2026}>2026 (Season Estimate)</option>
                     <option value={2025}>2025 (Season Estimate)</option>
@@ -881,12 +881,12 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                   <div className="flex items-center space-x-2">
                     {dataSourceType === 'manual' ? (
                       <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-300">
-                        <AlertTriangle className="h-3 w-3 text-amber-700" />
+                        <AlertTriangle aria-hidden="true" className="h-3 w-3 text-amber-700" />
                         <span>Custom Modified Profile</span>
                       </span>
                     ) : (
                       <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
-                        <CheckCircle className="h-3 w-3 text-emerald-700" />
+                        <CheckCircle aria-hidden="true" className="h-3 w-3 text-emerald-700" />
                         <span>Calibrated Benchmark Profile ({formData.state_name})</span>
                       </span>
                     )}
@@ -900,7 +900,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                       onClick={() => handleDistrictChange(formData.district_name)}
                       className="text-[11px] text-emerald-700 hover:text-emerald-900 font-medium underline flex items-center space-x-1 cursor-pointer"
                     >
-                      <RotateCcw className="h-3 w-3" />
+                      <RotateCcw aria-hidden="true" className="h-3 w-3" />
                       <span>Restore Original {formData.district_name} Values</span>
                     </button>
                   ) : (
@@ -932,7 +932,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
               {formData.season === 'Rabi' && (
                 <div className="p-3 bg-amber-50/90 border border-amber-200 rounded-lg text-xs text-amber-900 space-y-1">
                   <div className="flex items-center space-x-1.5 font-semibold text-amber-800">
-                    <AlertCircle className="h-4 w-4 shrink-0 text-amber-600" />
+                    <AlertCircle aria-hidden="true" className="h-4 w-4 shrink-0 text-amber-600" />
                     <span>Model Limitation: Kharif-Calibrated Checkpoint</span>
                   </div>
                   <p className="text-[11px] leading-relaxed text-amber-800">
@@ -1272,16 +1272,16 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
               <button
                 type="submit"
                 disabled={loading || profileLoading || formData.season === 'Rabi' || !!profileError}
-                className="w-full inline-flex items-center justify-center space-x-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold py-3 px-4 rounded-lg shadow-sm transition-colors text-sm disabled:opacity-60 cursor-pointer"
+                className="btn-primary w-full"
               >
                 {loading ? (
                   <>
-                    <RefreshCw className="h-4 w-4 animate-spin" />
+                    <RefreshCw aria-hidden="true" className="h-4 w-4 animate-spin" />
                     <span>Predicting Rice Yield...</span>
                   </>
                 ) : (
                   <>
-                    <Play className="h-4 w-4 fill-current" />
+                    <Play aria-hidden="true" className="h-4 w-4 fill-current" />
                     <span>Predict Yield</span>
                   </>
                 )}
@@ -1292,7 +1292,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
           {/* Error Banner */}
           {error && (
             <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-lg flex items-start space-x-3 text-xs text-rose-800">
-              <AlertCircle className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
+              <AlertCircle aria-hidden="true" className="h-4 w-4 shrink-0 text-rose-600 mt-0.5" />
               <div className="flex-1 space-y-1">
                 <p className="font-semibold">{error}</p>
                 <button
@@ -1310,7 +1310,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
         {/* RIGHT PANEL: Prediction Result (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
           {result ? (
-            <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm space-y-6">
+            <div className="card p-6 space-y-6">
               {/* Header */}
               <div className="flex items-center justify-between border-b border-stone-100 pb-3">
                 <div>
@@ -1408,7 +1408,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
               </div>
               <div className="text-[11px] text-emerald-900 bg-emerald-50/70 p-3 rounded-lg border border-emerald-200/70 leading-relaxed space-y-1">
                 <div className="font-semibold text-emerald-800 flex items-center gap-1.5">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
+                  <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
                   <span>Conformal Uncertainty Recalibration Active</span>
                 </div>
                 <p>
@@ -1430,7 +1430,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                   {result.top_positive_factors?.map((f, idx) => (
                     <div key={idx} className="flex items-center justify-between p-2 rounded bg-emerald-50/60 border border-emerald-100">
                       <div className="flex items-center space-x-1.5">
-                        <TrendingUp className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
+                        <TrendingUp aria-hidden="true" className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
                         <span className="font-mono text-stone-800">{f.feature}</span>
                       </div>
                       <span className="font-mono font-semibold text-emerald-700">
@@ -1442,7 +1442,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                   {result.top_negative_factors?.map((f, idx) => (
                     <div key={idx} className="flex items-center justify-between p-2 rounded bg-rose-50/60 border border-rose-100">
                       <div className="flex items-center space-x-1.5">
-                        <TrendingDown className="h-3.5 w-3.5 text-rose-700 shrink-0" />
+                        <TrendingDown aria-hidden="true" className="h-3.5 w-3.5 text-rose-700 shrink-0" />
                         <span className="font-mono text-stone-800">{f.feature}</span>
                       </div>
                       <span className="font-mono font-semibold text-rose-700">
@@ -1491,7 +1491,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
             /* Empty State */
             <div className="bg-white border border-stone-200 border-dashed rounded-xl p-8 text-center space-y-3 shadow-2xs">
               <div className="h-12 w-12 rounded-full bg-stone-100 text-stone-400 mx-auto flex items-center justify-center">
-                <Play className="h-6 w-6 ml-0.5" />
+                <Play aria-hidden="true" className="h-6 w-6 ml-0.5" />
               </div>
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-stone-800">Ready to Predict</h3>
@@ -1507,7 +1507,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
       {/* Model Performance & Modality Ablation (Sections 10 & 11) */}
       <div className="grid lg:grid-cols-2 gap-8 pt-6 border-t border-stone-200">
         {/* Section 10: Model Performance */}
-        <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm space-y-4">
+        <div className="card p-6 space-y-4">
           <div>
             <h3 className="text-base font-bold text-stone-900">Model Performance — Benchmark Panel</h3>
             <p className="text-xs text-stone-500 mt-0.5">
@@ -1567,7 +1567,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
         </div>
 
         {/* Section 11: Modality Ablation */}
-        <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm space-y-4">
+        <div className="card p-6 space-y-4">
           <div>
             <h3 className="text-base font-bold text-stone-900">Effect of Multimodal Data</h3>
             <p className="text-xs text-stone-500 mt-0.5">
@@ -1590,7 +1590,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                   </div>
                   <div className="w-full bg-stone-100 rounded-full h-2 overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${
+                      className={`h-full rounded-full transition-[width] ${
                         isBest ? 'bg-emerald-700' : 'bg-emerald-500'
                       }`}
                       style={{ width: `${(item.r2 * 100).toFixed(1)}%` }}
@@ -1608,10 +1608,10 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
       </div>
 
       {/* Section 12: Comprehensive Model Mechanics & Properties */}
-      <div className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 shadow-sm space-y-6">
+      <div className="card sm:p-8 space-y-6">
         <div className="border-b border-stone-100 pb-4">
           <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-            <Cpu className="h-3.5 w-3.5" />
+            <Cpu aria-hidden="true" className="h-3.5 w-3.5" />
             <span>Core Model Specifications &amp; Architectural Properties</span>
           </div>
           <h3 className="text-lg font-bold text-stone-900 mt-2">
@@ -1626,7 +1626,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
           <div className="space-y-4">
             <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
               <h4 className="font-bold text-stone-900 text-sm flex items-center space-x-2">
-                <Database className="h-4 w-4 text-emerald-700" />
+                <Database aria-hidden="true" className="h-4 w-4 text-emerald-700" />
                 <span>1. Multi-Decadal 10–20 Year Training Panel</span>
               </h4>
               <p className="text-stone-600 leading-relaxed">
@@ -1636,7 +1636,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
 
             <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
               <h4 className="font-bold text-stone-900 text-sm flex items-center space-x-2">
-                <Layers className="h-4 w-4 text-emerald-700" />
+                <Layers aria-hidden="true" className="h-4 w-4 text-emerald-700" />
                 <span>2. Modality Representation Encoders</span>
               </h4>
               <p className="text-stone-600 leading-relaxed">
@@ -1646,7 +1646,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
 
             <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
               <h4 className="font-bold text-stone-900 text-sm flex items-center space-x-2">
-                <TrendingUp className="h-4 w-4 text-emerald-700" />
+                <TrendingUp aria-hidden="true" className="h-4 w-4 text-emerald-700" />
                 <span>3. Cross-Modal Dynamic Gated Attention</span>
               </h4>
               <p className="text-stone-600 leading-relaxed">
@@ -1658,7 +1658,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
           <div className="space-y-4">
             <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
               <h4 className="font-bold text-stone-900 text-sm flex items-center space-x-2">
-                <ShieldCheck className="h-4 w-4 text-emerald-700" />
+                <ShieldCheck aria-hidden="true" className="h-4 w-4 text-emerald-700" />
                 <span>4. Epistemic Uncertainty via MC Dropout</span>
               </h4>
               <p className="text-stone-600 leading-relaxed">
@@ -1668,7 +1668,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
 
             <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
               <h4 className="font-bold text-stone-900 text-sm flex items-center space-x-2">
-                <Calendar className="h-4 w-4 text-emerald-700" />
+                <Calendar aria-hidden="true" className="h-4 w-4 text-emerald-700" />
                 <span>5. Strict Chronological Holdout (Zero Leakage)</span>
               </h4>
               <p className="text-stone-600 leading-relaxed">
@@ -1678,7 +1678,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
 
             <div className="p-4 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
               <h4 className="font-bold text-stone-900 text-sm flex items-center space-x-2">
-                <Info className="h-4 w-4 text-emerald-700" />
+                <Info aria-hidden="true" className="h-4 w-4 text-emerald-700" />
                 <span>6. Deterministic &amp; Bounded Agronomic Output</span>
               </h4>
               <p className="text-stone-600 leading-relaxed">

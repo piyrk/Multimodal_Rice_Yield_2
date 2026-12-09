@@ -27,7 +27,7 @@ export default function ExplainabilityPage() {
       {/* Header */}
       <div className="border-b border-stone-200 pb-5">
         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 mb-2">
-          <Eye className="w-3.5 h-3.5 text-emerald-700" />
+          <Eye aria-hidden="true" className="w-3.5 h-3.5 text-emerald-700" />
           Explainable AI (XAI)
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
@@ -42,11 +42,11 @@ export default function ExplainabilityPage() {
       </div>
 
       {/* Aggregate Modality Share */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
+      <div className="card p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-stone-100 pb-4">
           <div>
             <h2 className="text-base font-bold text-stone-900 flex items-center gap-2">
-              <Layers className="h-4 w-4 text-emerald-600" />
+              <Layers aria-hidden="true" className="h-4 w-4 text-emerald-600" />
               Aggregate Modality Contribution Share
             </h2>
             <p className="text-xs text-stone-500 mt-0.5">Partition of global SHAP feature importance across the 4 environmental domains</p>
@@ -61,7 +61,7 @@ export default function ExplainabilityPage() {
           {modalityBreakdown.map((m, i) => (
             <div
               key={i}
-              className={`${m.color} h-full transition-all duration-700`}
+              className={`${m.color} h-full transition-[width] duration-700`}
               style={{ width: `${m.share}%` }}
               title={`${m.mod}: ${m.share}%`}
             />
@@ -83,10 +83,10 @@ export default function ExplainabilityPage() {
       </div>
 
       {/* Global Feature Ranking */}
-      <div className="bg-white border border-stone-200 rounded-2xl p-6 shadow-sm space-y-5">
+      <div className="card p-6 space-y-5">
         <div className="border-b border-stone-100 pb-4">
           <h2 className="text-base font-bold text-stone-900 flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-emerald-600" />
+            <TrendingUp aria-hidden="true" className="h-4 w-4 text-emerald-600" />
             Global Feature Importance Ranking (SHAP Mean |&phi;|)
           </h2>
           <p className="text-xs text-stone-500 mt-0.5">Relative magnitude of model sensitivity across test observations</p>
@@ -108,7 +108,7 @@ export default function ExplainabilityPage() {
 
               <div className="w-full bg-stone-200 rounded-full h-1.5 overflow-hidden">
                 <div
-                  className="h-full rounded-full transition-all duration-700"
+                  className="h-full rounded-full transition-[width] duration-700"
                   style={{ width: `${(f.score / topFeatures[0].score) * 100}%`, backgroundColor: f.color }}
                 />
               </div>
@@ -123,9 +123,9 @@ export default function ExplainabilityPage() {
         The two case studies below describe the earlier <strong>benchmark model</strong> (4 branches, incl. satellite) on its semi-synthetic panel — they illustrate how that model behaved. The deployed observational model's live estimates, with their wider calibrated intervals, are on the Predict and Dashboard pages.
       </p>
       <div className="grid md:grid-cols-2 gap-5">
-        <div className="bg-white border border-rose-200 rounded-2xl p-5 shadow-sm space-y-2.5">
+        <div className="card border-rose-200 p-5 space-y-2.5">
           <div className="flex items-center gap-2 text-rose-700 font-bold text-sm">
-            <AlertCircle className="h-4 w-4 shrink-0" />
+            <AlertCircle aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span>Case Study: Severe Monsoon Drought &amp; Heat Shock</span>
           </div>
           <p className="text-xs text-stone-600 leading-relaxed">
@@ -133,9 +133,9 @@ export default function ExplainabilityPage() {
           </p>
         </div>
 
-        <div className="bg-white border border-emerald-200 rounded-2xl p-5 shadow-sm space-y-2.5">
+        <div className="card border-brand-200 p-5 space-y-2.5">
           <div className="flex items-center gap-2 text-emerald-700 font-bold text-sm">
-            <ShieldCheck className="h-4 w-4 shrink-0" />
+            <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span>Case Study: High-Input Irrigated Agro-Ecosystem</span>
           </div>
           <p className="text-xs text-stone-600 leading-relaxed">
@@ -146,7 +146,7 @@ export default function ExplainabilityPage() {
 
       {/* Non-Causality Scientific Ethics Notice */}
       <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200/80 text-xs text-amber-900 flex items-start gap-3">
-        <Info className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
+        <Info aria-hidden="true" className="h-4 w-4 text-amber-700 shrink-0 mt-0.5" />
         <div className="leading-relaxed">
           <strong>Scientific Interpretability Notice:</strong> Feature contributions denote associative model sensitivity and mathematical game-theoretic influence relative to the training distribution. While consistent with agronomic principles (Peng et al. 2004, Lobell et al. 2015), they describe statistical representation influence rather than proving isolated mechanical physical causality.
         </div>

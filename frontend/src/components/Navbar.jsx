@@ -5,7 +5,7 @@ export default function Navbar({ activeTab, setActiveTab, healthInfo }) {
   const isChecking = healthInfo === null || healthInfo?.status === 'waking';
 
   // After ~4 s of checking, the backend is almost certainly cold-starting:
-  // say so honestly instead of showing a bare "Connecting..." for minutes.
+  // say so honestly instead of showing a bare "Connecting…" for minutes.
   const [slowCheck, setSlowCheck] = useState(false);
   const checkingSince = useRef(null);
   useEffect(() => {
@@ -36,22 +36,26 @@ export default function Navbar({ activeTab, setActiveTab, healthInfo }) {
 
   return (
     <header className="bg-white border-b border-stone-200 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
+      <div className="wrap-x">
         <div className="flex items-center justify-between h-16 gap-2">
           {/* Brand */}
-          <div
-            className="flex items-center space-x-2.5 cursor-pointer select-none shrink-0"
+          <button
+            type="button"
+            aria-label="ClimateRice-AI — go to Home"
+            className="flex min-h-[44px] items-center space-x-2.5 cursor-pointer select-none shrink-0 rounded-lg"
             onClick={() => setActiveTab('home')}
           >
             <img
               src="/logo.svg"
-              alt="ClimateRice-AI logo"
+              alt=""
+              width="36"
+              height="36"
               className="h-8 w-8 sm:h-9 sm:w-9 rounded-lg shadow-sm"
             />
             <div>
               <div className="flex items-center space-x-1.5">
-                <span className="font-bold text-base sm:text-lg text-stone-900 tracking-tight">
-                  ClimateRice<span className="text-emerald-700">-AI</span>
+                <span className="font-display font-bold text-base sm:text-lg text-ink tracking-display">
+                  ClimateRice<span className="text-brand-700">-AI</span>
                 </span>
                 <span className="hidden lg:inline-flex items-center gap-1 text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded font-medium">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -59,21 +63,19 @@ export default function Navbar({ activeTab, setActiveTab, healthInfo }) {
                 </span>
               </div>
             </div>
-          </div>
+          </button>
 
           {/* Navigation Links (scrollable on smaller devices) */}
-          <nav className="flex items-center space-x-0.5 overflow-x-auto no-scrollbar py-1 min-w-0">
+          <nav aria-label="Main" className="flex items-center space-x-0.5 overflow-x-auto no-scrollbar py-1 min-w-0">
             {navItems.map((item) => {
               const active = activeTab === item.id;
               return (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => setActiveTab(item.id)}
-                  className={`px-2 sm:px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-colors whitespace-nowrap cursor-pointer shrink-0 ${
-                    active
-                      ? 'bg-emerald-50 text-emerald-800 font-semibold'
-                      : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
-                  }`}
+                  aria-current={active ? 'page' : undefined}
+                  className="nav-link"
                 >
                   {item.label}
                 </button>
@@ -82,14 +84,14 @@ export default function Navbar({ activeTab, setActiveTab, healthInfo }) {
           </nav>
 
           {/* API Status Indicator with Cold-Start friendly state */}
-          <div className="flex items-center space-x-2 text-xs shrink-0">
+          <div role="status" aria-live="polite" className="flex items-center space-x-2 text-xs shrink-0">
             {isChecking ? (
-              <div className="flex items-center space-x-1.5 text-stone-500 font-medium text-[11px]">
+              <div className="flex items-center space-x-1.5 text-ink-muted font-medium text-[11px]">
                 <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
-                <span className="hidden sm:inline">{slowCheck ? 'Waking server… (~30–60 s)' : 'Connecting...'}</span>
+                <span className="hidden sm:inline">{slowCheck ? 'Waking server… (~30–60 s)' : 'Connecting…'}</span>
               </div>
             ) : isOnline ? (
-              <div className="flex items-center space-x-1.5 text-stone-700 font-medium text-[11px]">
+              <div className="flex items-center space-x-1.5 text-ink font-medium text-[11px]">
                 <span className="h-2 w-2 rounded-full bg-emerald-600 ring-2 ring-emerald-100"></span>
                 <span>API Online</span>
               </div>

@@ -51,10 +51,16 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900 flex flex-col font-sans selection:bg-emerald-200 selection:text-emerald-950">
+    <div className="min-h-screen bg-paper text-ink flex flex-col font-sans">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+      >
+        Skip to main content
+      </a>
       <Navbar activeTab={activeTab} setActiveTab={goTo} healthInfo={healthInfo} />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+      <main id="main-content" className="flex-1 wrap-x py-6">
         {activeTab === 'home' && (
           <HomePage onNavigate={goTo} />
         )}
@@ -87,15 +93,15 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-stone-200 bg-white py-8 text-center text-xs text-stone-500 mt-auto">
-        <div className="max-w-6xl mx-auto px-4 space-y-2">
-          <p className="font-semibold text-stone-800 text-sm">
+      <footer className="border-t border-stone-200 bg-white py-8 text-center text-xs text-ink-muted mt-auto">
+        <div className="wrap-x space-y-2">
+          <p className="font-display font-semibold text-ink text-sm">
             ClimateRice-AI &bull; B.Tech CSE Final Year Capstone Project
           </p>
-          <p className="text-stone-500 max-w-xl mx-auto text-xs">
-            Climate-Aware Multimodal Rice Yield Prediction Using Satellite, Weather, Soil, and Historical Agricultural Features.
+          <p className="text-ink-muted max-w-xl mx-auto text-xs">
+            Climate-Aware Rice Yield Prediction Using Weather, Soil, and Historical Agricultural Features.
           </p>
-          <p className="text-[11px] text-stone-400 pt-1">
+          <p className="text-[11px] text-ink-faint pt-1">
             Engineered with PyTorch 2.6 &bull; XGBoost &bull; FastAPI &bull; SHAP &bull; React & Tailwind CSS
           </p>
         </div>

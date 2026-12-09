@@ -157,7 +157,7 @@ export default function DashboardPage() {
       {/* Header */}
       <div>
         <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-          <Sprout className="h-3.5 w-3.5" />
+          <Sprout aria-hidden="true" className="h-3.5 w-3.5" />
           <span>Project 19 — Objective 5: Farmer Dashboard</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mt-2">
@@ -170,13 +170,13 @@ export default function DashboardPage() {
       </div>
 
       {/* Selectors */}
-      <div className="bg-white border border-stone-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center sm:flex-wrap gap-3">
+      <div className="card p-4 flex flex-col sm:flex-row sm:items-center sm:flex-wrap gap-3">
         <div className="flex items-center space-x-2">
           <span className="text-xs font-bold uppercase tracking-wider text-stone-500">District:</span>
           <select
             value={selectedDistrict}
             onChange={(e) => setSelectedDistrict(e.target.value)}
-            className="bg-stone-50 border border-stone-300 rounded-lg px-3 py-1.5 text-xs font-bold text-stone-900 focus:bg-white focus:ring-2 focus:ring-emerald-600 cursor-pointer min-w-[220px]"
+            className="bg-stone-50 border border-stone-300 rounded-lg px-3 py-1.5 text-xs font-bold text-stone-900 focus:bg-white focus:ring-2 focus:ring-brand-600 cursor-pointer min-w-[220px]"
           >
             {districts.map((d) => (
               <option key={d} value={d}>{d} ({SEASON_ESTIMATES['2026'][d].state_name})</option>
@@ -203,12 +203,12 @@ export default function DashboardPage() {
       {/* Voice bar — listen to the dashboard, or pick the district by voice */}
       <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center gap-3">
         <span className="text-xs font-bold uppercase tracking-wider text-emerald-900 flex items-center space-x-1.5">
-          <Volume2 className="h-4 w-4" /> <span>Listen / Bolkar chunein</span>
+          <Volume2 aria-hidden="true" className="h-4 w-4" /> <span>Listen / Bolkar chunein</span>
         </span>
         <select
           value={voiceLang}
           onChange={(e) => setVoiceLang(e.target.value)}
-          className="bg-white border border-emerald-300 rounded-lg px-3 py-1.5 text-xs font-bold text-stone-900 focus:ring-2 focus:ring-emerald-600 cursor-pointer"
+          className="bg-white border border-emerald-300 rounded-lg px-3 py-1.5 text-xs font-bold text-stone-900 focus:ring-2 focus:ring-brand-600 cursor-pointer"
         >
           {VOICE_LANGS.map((l) => (
             <option key={l.code} value={l.code}>{l.label}</option>
@@ -217,9 +217,9 @@ export default function DashboardPage() {
         <button
           onClick={handleListen}
           disabled={!speechSupported()}
-          className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800 disabled:opacity-50 flex items-center space-x-1.5"
+          className="btn-primary text-xs"
         >
-          {speaking ? <Square className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+          {speaking ? <Square aria-hidden="true" className="h-3.5 w-3.5" /> : <Volume2 aria-hidden="true" className="h-3.5 w-3.5" />}
           <span>{speaking ? 'Stop' : 'Listen to this dashboard'}</span>
         </button>
         <button
@@ -227,7 +227,7 @@ export default function DashboardPage() {
           disabled={!recognitionSupported()}
           className="px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-emerald-600 text-emerald-800 hover:bg-emerald-100 disabled:opacity-50 flex items-center space-x-1.5"
         >
-          <Mic className="h-3.5 w-3.5" />
+          <Mic aria-hidden="true" className="h-3.5 w-3.5" />
           <span>{listening ? 'Listening…' : 'Say district name'}</span>
         </button>
         <span className="text-[11px] text-emerald-900/70 sm:ml-auto">
@@ -250,9 +250,9 @@ export default function DashboardPage() {
       {/* Cards */}
       <div className="grid md:grid-cols-2 gap-6">
         {/* Expected harvest */}
-        <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-2">
+        <div className="card p-5 space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center space-x-1.5">
-            <LineChart className="h-4 w-4 text-emerald-700" /> <span>Expected Harvest — Kharif {selectedYear}</span>
+            <LineChart aria-hidden="true" className="h-4 w-4 text-emerald-700" /> <span>Expected Harvest — Kharif {selectedYear}</span>
           </span>
           <p className="text-4xl font-extrabold text-stone-900">
             {row.precomputed_estimate_t_ha} <span className="text-base font-bold text-stone-500">tonnes / hectare</span>
@@ -269,9 +269,9 @@ export default function DashboardPage() {
         </div>
 
         {/* Season weather */}
-        <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-2">
+        <div className="card p-5 space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center space-x-1.5">
-            <CloudRain className="h-4 w-4 text-emerald-700" /> <span>Season Weather — Jun to Oct {selectedYear}</span>
+            <CloudRain aria-hidden="true" className="h-4 w-4 text-emerald-700" /> <span>Season Weather — Jun to Oct {selectedYear}</span>
           </span>
           <div className="space-y-1.5 text-sm pt-1">
             <div className="flex justify-between"><span className="text-stone-600">Total rainfall</span><strong className="font-mono">{row.rainfall_cumulative_mm} mm</strong></div>
@@ -283,9 +283,9 @@ export default function DashboardPage() {
         </div>
 
         {/* Water */}
-        <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-2">
+        <div className="card p-5 space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center space-x-1.5">
-            <Droplets className="h-4 w-4 text-emerald-700" /> <span>Water Advice</span>
+            <Droplets aria-hidden="true" className="h-4 w-4 text-emerald-700" /> <span>Water Advice</span>
           </span>
           <p><span className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${seasonEnded ? 'bg-stone-100 text-stone-700 border-stone-300' : water.color}`}>{water.label}{seasonEnded ? ' — season record' : ''}</span></p>
           <p className="text-xs text-stone-700 leading-relaxed">{seasonEnded ? seasonOverAction : water.action}</p>
@@ -293,9 +293,9 @@ export default function DashboardPage() {
         </div>
 
         {/* Pest watch */}
-        <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-2">
+        <div className="card p-5 space-y-2">
           <span className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center space-x-1.5">
-            <Bug className="h-4 w-4 text-emerald-700" /> <span>Pest &amp; Disease Watch</span>
+            <Bug aria-hidden="true" className="h-4 w-4 text-emerald-700" /> <span>Pest &amp; Disease Watch</span>
           </span>
           <div className="space-y-1.5 text-sm pt-1">
             <div className="flex justify-between items-center"><span className="text-stone-600">Rice Blast</span><span className={`px-2 py-0.5 rounded text-[11px] font-bold ${riskColor(blast)}`}>{blast} risk</span></div>
@@ -307,7 +307,7 @@ export default function DashboardPage() {
       </div>
 
       {/* Estimate vs Actual tracker */}
-      <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm space-y-3">
+      <div className="card p-6 space-y-3">
         <h3 className="text-sm font-bold text-stone-900">Estimate vs Actual — {selectedDistrict}</h3>
         <p className="text-xs text-stone-600 leading-relaxed">
           We publish our estimate first, then compare it with the official recorded yield (DES) when it is
@@ -345,7 +345,7 @@ export default function DashboardPage() {
           </table>
         </div>
         <p className="text-[11px] text-stone-500 flex items-start space-x-1.5">
-          <Info className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+          <Info aria-hidden="true" className="h-3.5 w-3.5 shrink-0 mt-0.5" />
           <span>{row.weather_provenance}. {SEASON_META?.satellite_note}</span>
         </p>
       </div>

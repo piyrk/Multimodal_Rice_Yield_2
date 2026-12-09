@@ -203,7 +203,7 @@ export default function AdvisoryPage({ onNavigate }) {
       {/* Page Header */}
       <div>
         <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-          <Sprout className="h-3.5 w-3.5" />
+          <Sprout aria-hidden="true" className="h-3.5 w-3.5" />
           <span>Project 19 — Agricultural Support Systems</span>
         </div>
         <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mt-2">
@@ -216,13 +216,13 @@ export default function AdvisoryPage({ onNavigate }) {
       </div>
 
       {/* District Context Selector Bar */}
-      <div className="bg-white border border-stone-200 rounded-xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center space-x-2">
           <span className="text-xs font-bold uppercase tracking-wider text-stone-500">Active Location Context:</span>
           <select
             value={selectedDistrict}
             onChange={(e) => setSelectedDistrict(e.target.value)}
-            className="bg-stone-50 border border-stone-300 rounded-lg px-3 py-1.5 text-xs font-bold text-stone-900 focus:bg-white focus:ring-2 focus:ring-emerald-600 cursor-pointer min-w-[210px]"
+            className="bg-stone-50 border border-stone-300 rounded-lg px-3 py-1.5 text-xs font-bold text-stone-900 focus:bg-white focus:ring-2 focus:ring-brand-600 cursor-pointer min-w-[210px]"
           >
             {Object.keys(DISTRICT_PROFILES).map((dist) => (
               <option key={dist} value={dist}>
@@ -256,7 +256,7 @@ export default function AdvisoryPage({ onNavigate }) {
               : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
           }`}
         >
-          <Droplets className="h-4 w-4" />
+          <Droplets aria-hidden="true" className="h-4 w-4" />
           <span>1. Water &amp; Irrigation Advisory</span>
         </button>
 
@@ -268,7 +268,7 @@ export default function AdvisoryPage({ onNavigate }) {
               : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
           }`}
         >
-          <Sprout className="h-4 w-4" />
+          <Sprout aria-hidden="true" className="h-4 w-4" />
           <span>2. Variety Decision Matrix</span>
         </button>
 
@@ -280,7 +280,7 @@ export default function AdvisoryPage({ onNavigate }) {
               : 'text-stone-600 hover:text-stone-900 hover:bg-stone-100'
           }`}
         >
-          <Bug className="h-4 w-4" />
+          <Bug aria-hidden="true" className="h-4 w-4" />
           <span>3. Pest &amp; Disease Weather Risk</span>
         </button>
       </div>
@@ -295,7 +295,7 @@ export default function AdvisoryPage({ onNavigate }) {
           )}
           <div className="grid md:grid-cols-3 gap-6">
             {/* Status Card */}
-            <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-3">
+            <div className="card p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold uppercase tracking-wider text-stone-500">Current Status</span>
                 <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${advice.urgencyColor}`}>
@@ -326,9 +326,9 @@ export default function AdvisoryPage({ onNavigate }) {
             </div>
 
             {/* Actionable Recommendations */}
-            <div className="md:col-span-2 bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-4">
+            <div className="md:col-span-2 card p-5 space-y-4">
               <h3 className="text-sm font-bold text-stone-900 flex items-center space-x-2">
-                <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                <CheckCircle2 aria-hidden="true" className="h-4 w-4 text-emerald-700" />
                 <span>Field-Level Scheduling Recommendations{seasonOver && seasonRow ? ' — Season Record' : ''}</span>
               </h3>
               <ul className="space-y-2.5 text-xs text-stone-700">
@@ -346,9 +346,9 @@ export default function AdvisoryPage({ onNavigate }) {
           </div>
 
           {/* Growth Stage Water Matrix */}
-          <div className="bg-white border border-stone-200 rounded-xl p-6 shadow-sm space-y-4">
+          <div className="card p-6 space-y-4">
             <h3 className="text-sm font-bold text-stone-900 flex items-center space-x-2">
-              <Calendar className="h-4 w-4 text-emerald-700" />
+              <Calendar aria-hidden="true" className="h-4 w-4 text-emerald-700" />
               <span>Phenological Stage-Wise Water Management Protocol</span>
             </h3>
             <div className="overflow-x-auto">
@@ -411,9 +411,9 @@ export default function AdvisoryPage({ onNavigate }) {
       {/* Tab 2: Variety Decision Matrix */}
       {activeSubTab === 'variety' && (
         <div className="space-y-6">
-          <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-2">
+          <div className="card p-5 space-y-2">
             <h3 className="text-sm font-bold text-stone-900 flex items-center space-x-2">
-              <Sprout className="h-4 w-4 text-emerald-700" />
+              <Sprout aria-hidden="true" className="h-4 w-4 text-emerald-700" />
               <span>Sourced High-Yielding &amp; Climate-Resilient Cultivars</span>
             </h3>
             <p className="text-xs text-stone-600 leading-relaxed">
@@ -425,7 +425,7 @@ export default function AdvisoryPage({ onNavigate }) {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {varieties.map((v, idx) => (
-              <div key={idx} className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-3 flex flex-col justify-between">
+              <div key={idx} className="card p-5 space-y-3 flex flex-col justify-between">
                 <div className="space-y-2">
                   <div className="flex items-start justify-between gap-2">
                     <h4 className="font-bold text-stone-900 text-sm">{v.name}</h4>
@@ -469,7 +469,7 @@ export default function AdvisoryPage({ onNavigate }) {
         <div className="space-y-6">
           {/* Scientific Disclaimer Alert */}
           <div className="p-4 bg-amber-50/80 border border-amber-200 rounded-xl text-xs text-amber-900 space-y-1 flex items-start space-x-3">
-            <ShieldAlert className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
+            <ShieldAlert aria-hidden="true" className="h-5 w-5 text-amber-600 shrink-0 mt-0.5" />
             <div>
               <span className="font-bold">Agro-Meteorological Vulnerability Forewarning (Not Autonomous Image Diagnosis):</span>
               <p className="text-[11px] leading-relaxed text-amber-800 mt-0.5">
@@ -482,7 +482,7 @@ export default function AdvisoryPage({ onNavigate }) {
 
           <div className="grid md:grid-cols-3 gap-6">
             {/* Blast Risk */}
-            <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-4">
+            <div className="card p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-stone-800 uppercase tracking-wider">1. Rice Blast</span>
                 <span className={`px-2 py-0.5 rounded text-[11px] font-bold ${
@@ -507,7 +507,7 @@ export default function AdvisoryPage({ onNavigate }) {
             </div>
 
             {/* BPH Risk */}
-            <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-4">
+            <div className="card p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-stone-800 uppercase tracking-wider">2. Brown Plant Hopper</span>
                 <span className={`px-2 py-0.5 rounded text-[11px] font-bold ${
@@ -532,7 +532,7 @@ export default function AdvisoryPage({ onNavigate }) {
             </div>
 
             {/* Bacterial Leaf Blight */}
-            <div className="bg-white border border-stone-200 rounded-xl p-5 shadow-sm space-y-4">
+            <div className="card p-5 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-stone-800 uppercase tracking-wider">3. Bacterial Blight</span>
                 <span className={`px-2 py-0.5 rounded text-[11px] font-bold ${

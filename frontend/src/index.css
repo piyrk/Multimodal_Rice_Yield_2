@@ -2,12 +2,156 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+/* ------------------------------------------------------------------ */
+/* ClimateRice-AI design system (tasteskill brand deal, 2026-12-09)    */
+/* Paper #faf9f6 · Ink #1c2a21 · Action #047857 · Host Grotesk +        */
+/* JetBrains Mono · soft radius. One button pair, one card style.      */
+/* ------------------------------------------------------------------ */
+
+@layer base {
+  :root {
+    font-family: 'Host Grotesk', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    @apply bg-paper text-ink;
+  }
+
+  /* Headings ride the display face with the dealt tight tracking. */
+  h1, h2, h3, h4 {
+    @apply font-display;
+    letter-spacing: -0.035em;
+  }
+  h1, h2 {
+    text-wrap: balance;
+  }
+  /* Anchored headings must clear the sticky navbar when jumped to. */
+  h1[id], h2[id], h3[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  code, pre {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  /* Numbers compare in columns: keep figures tabular wherever mono is used. */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: #a7f3d0;
+    color: #022c22;
+  }
+
+  /* One visible focus ring for every interactive element (focus-visible,
+     so mouse clicks stay clean). Nothing may remove an outline without
+     this replacement. */
+  :focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Touch: no double-tap zoom delay, intentional tap highlight. */
+  button, a, input, select, textarea, [role='button'] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgb(4 120 87 / 0.18);
+  }
+
+  /* Native selects keep explicit colours (Windows dark-mode safety). */
+  select {
+    background-color: #ffffff;
+    color: #1c2a21;
+  }
 }
 
-code, pre {
-  font-family: 'JetBrains Mono', monospace;
+@layer components {
+  /* One container: same left/right edges in navbar, main and footer. */
+  .wrap-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  /* The one button pair. Buttons step up 1px on hover, press flat on
+     click; 44px minimum height for field use. */
+  .btn-primary {
+    @apply inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-150 hover:-translate-y-px hover:bg-brand-800 active:translate-y-0 active:bg-brand-900 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-secondary {
+    @apply inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-ink shadow-sm transition-[background-color,border-color,color,transform] duration-150 hover:-translate-y-px hover:border-brand-600 hover:text-brand-800 active:translate-y-0 disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  /* The one card: hairline border, soft radius, quiet shadow. Linked
+     cards lift 2px on hover. */
+  .card {
+    @apply rounded-xl border border-stone-200 bg-white shadow-sm;
+  }
+  .card-hover {
+    @apply transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md;
+  }
+
+  /* Form field on-system (ring replaces the outline it suppresses). */
+  .field {
+    @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30;
+  }
+
+  /* Small green section label used above headings. */
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-wider text-brand-700;
+  }
+
+  /* Nav links: quiet text, underline draws in on hover; the current
+     page keeps its underline. */
+  .nav-link {
+    @apply relative inline-flex min-h-[44px] shrink-0 cursor-pointer items-center whitespace-nowrap px-2 text-xs font-medium text-ink-muted transition-colors hover:text-ink sm:px-2.5 sm:text-sm;
+  }
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    right: 0.5rem;
+    bottom: 0.45rem;
+    height: 2px;
+    border-radius: 2px;
+    background: #047857;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 200ms ease;
+  }
+  .nav-link:hover::after,
+  .nav-link[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+  .nav-link[aria-current='page'] {
+    @apply font-semibold text-brand-800;
+  }
+}
+
+/* Hero entrance: rises once on load, then rests. */
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.hero-enter {
+  animation: hero-rise 550ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Reduced motion: everything rests, nothing stays hidden. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter {
+    animation: none;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Custom scrollbars for light theme */
@@ -23,7 +167,7 @@ code, pre {
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #a8a29e;
+  background: #047857;
 }
 
 /* Hide the scrollbar on horizontally scrolling tab bars (Navbar) */

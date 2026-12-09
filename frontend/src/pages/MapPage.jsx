@@ -16,7 +16,7 @@ export default function MapPage({ locations, onSelectDistrict }) {
       {/* Header */}
       <div className="border-b border-stone-200 pb-5">
         <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 mb-2">
-          <Navigation className="w-3.5 h-3.5 text-emerald-700" />
+          <Navigation aria-hidden="true" className="w-3.5 h-3.5 text-emerald-700" />
           Geospatial Coverage
         </div>
         <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900">
@@ -29,10 +29,10 @@ export default function MapPage({ locations, onSelectDistrict }) {
 
       <div className="grid lg:grid-cols-12 gap-6">
         {/* Map Container (8 cols) */}
-        <div className="lg:col-span-8 bg-white border border-stone-200 rounded-2xl p-4 shadow-sm h-[420px] sm:h-[580px] flex flex-col">
+        <div className="lg:col-span-8 card p-4 h-[420px] sm:h-[580px] flex flex-col">
           <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-2 mb-3 px-1">
             <span className="text-xs font-bold text-stone-700 uppercase tracking-wider flex items-center gap-1.5">
-              <MapPin className="h-4 w-4 text-emerald-700" />
+              <MapPin aria-hidden="true" className="h-4 w-4 text-emerald-700" />
               <span>Spatial Distribution ({locations.length === 0 ? 'Loading districts…' : `${locations.length} Districts`})</span>
             </span>
             <div className="flex items-center space-x-4 text-xs font-mono">
@@ -98,7 +98,7 @@ export default function MapPage({ locations, onSelectDistrict }) {
         {/* Selected District Details Sidebar (4 cols) */}
         <div className="lg:col-span-4 space-y-4">
           {selectedDistrict ? (
-            <div className="bg-white border border-stone-200 rounded-2xl p-6 space-y-5 shadow-sm">
+            <div className="card space-y-5">
               <div>
                 <span className="text-xs font-bold text-emerald-700 uppercase tracking-wider font-mono">Selected Region</span>
                 <h2 className="text-2xl font-bold text-stone-900 mt-1">{selectedDistrict.district_name}</h2>
@@ -129,7 +129,7 @@ export default function MapPage({ locations, onSelectDistrict }) {
 
               <div className="p-4 rounded-xl bg-emerald-50/50 border border-emerald-200/60 text-xs text-stone-700 leading-relaxed">
                 <div className="font-bold text-emerald-800 mb-1 flex items-center gap-1.5">
-                  <Info className="h-4 w-4 text-emerald-700" />
+                  <Info aria-hidden="true" className="h-4 w-4 text-emerald-700" />
                   <span>Agronomic Profile</span>
                 </div>
                 {selectedDistrict.irrigation_ratio > 0.85 ? (
@@ -143,14 +143,14 @@ export default function MapPage({ locations, onSelectDistrict }) {
 
               <button
                 onClick={() => onSelectDistrict(selectedDistrict.district_name)}
-                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 text-xs shadow-sm transition-all"
+                className="btn-primary w-full text-xs"
               >
                 <span>Simulate in Yield Predictor</span>
-                <ExternalLink className="h-4 w-4" />
+                <ExternalLink aria-hidden="true" className="h-4 w-4" />
               </button>
             </div>
           ) : (
-            <div className="bg-white border border-stone-200 rounded-2xl p-6 text-center text-stone-500 shadow-sm">
+            <div className="card text-stone-500">
               Select a district marker on the map to inspect localized properties.
             </div>
           )}
