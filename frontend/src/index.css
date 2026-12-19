@@ -204,3 +204,59 @@ body {
 #main-content h2 {
   color: #2c541c;
 }
+
+/* ---- Map dimensions + richer green styling (2026-12-19, round 2) ---- */
+/* Map: balanced height, never taller than the viewport band. */
+.map-frame { height: 420px; }
+@media (min-width: 640px) { .map-frame { height: min(62vh, 520px); } }
+@media (min-width: 1024px) { .map-frame { height: min(68vh, 560px); } }
+.map-frame .leaflet-container {
+  height: 100%; width: 100%;
+  font-family: 'Host Grotesk', system-ui, sans-serif;
+  background: #e7f3dc;
+}
+.map-frame .leaflet-bar a {
+  width: 44px; height: 44px; line-height: 44px; font-size: 20px;
+  color: #14532d; border-color: #bbd9a3;
+}
+.map-frame .leaflet-bar { border: 2px solid #bbd9a3; border-radius: 14px; overflow: hidden; box-shadow: 0 8px 20px rgb(20 83 45 / .18); }
+.map-frame .leaflet-control-attribution { font-size: 10px; background: rgb(255 255 255 / .85); }
+.map-card { background: linear-gradient(180deg, #ffffff 0%, #f3fae9 100%); }
+
+/* Rich green header band for inner pages. */
+.page-band {
+  position: relative; overflow: hidden;
+  border-radius: 1.75rem; padding: 1.4rem 1.25rem;
+  color: #fff;
+  background:
+    radial-gradient(560px 240px at 92% -40px, rgb(251 191 36 / .35), transparent 65%),
+    linear-gradient(120deg, #14532d 0%, #166534 45%, #3f7d1e 100%);
+  box-shadow: 0 18px 36px rgb(20 83 45 / .28);
+}
+@media (min-width: 640px) { .page-band { padding: 1.75rem 2rem; } }
+.page-band h1 { color: #fff !important; }
+.page-band .eyebrow, .page-band > div:first-child { backdrop-filter: blur(2px); }
+
+/* Cards: leaf accent line + richer hover everywhere. */
+.card {
+  background-image: linear-gradient(180deg, #ffffff 0%, #fbfef7 100%);
+  box-shadow: 0 10px 26px rgb(20 83 45 / .08), inset 0 3px 0 0 rgb(101 163 13 / .55);
+}
+.card-hover:hover { box-shadow: 0 20px 40px rgb(20 83 45 / .16), inset 0 3px 0 0 #65a30d; }
+
+/* Headings get a small sun-leaf underline accent inside main. */
+#main-content h2 { position: relative; }
+#main-content section > h2::after, #main-content .card > h2::after {
+  content: ''; display: block; width: 3rem; height: 4px; margin-top: .45rem;
+  border-radius: 999px; background: linear-gradient(90deg, #65a30d, #fbbf24);
+}
+
+/* Tables: green header band, zebra rows, no page overflow. */
+#main-content table { border-collapse: separate; border-spacing: 0; }
+#main-content thead th { background: linear-gradient(180deg, #166534, #14532d); color: #fff !important; }
+#main-content tbody tr:nth-child(even) { background: #f2f9e8; }
+#main-content tbody tr:hover { background: #e6f4d2; }
+
+/* Buttons/fields: stronger green presence, focus stays visible. */
+.btn-primary { background-image: linear-gradient(100deg, #14532d, #3f7d1e 60%, #65a30d); }
+.field:focus { box-shadow: 0 0 0 4px rgb(101 163 13 / .22); }
