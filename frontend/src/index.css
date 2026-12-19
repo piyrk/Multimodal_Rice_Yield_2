@@ -3,9 +3,9 @@
 @tailwind utilities;
 
 /* ------------------------------------------------------------------ */
-/* ClimateRice-AI design system (tasteskill brand deal, 2026-12-09)    */
-/* Paper #faf9f6 · Ink #1c2a21 · Action #047857 · Host Grotesk +        */
-/* JetBrains Mono · soft radius. One button pair, one card style.      */
+/* ClimateRice-AI green farming redesign (2026-12-19)                  */
+/* Fresh leaf greens + sun accent · photo hero · rounded cards ·       */
+/* Host Grotesk + JetBrains Mono. One button pair, one card style.     */
 /* ------------------------------------------------------------------ */
 
 @layer base {
@@ -15,6 +15,11 @@
 
   body {
     @apply bg-paper text-ink;
+    background-image:
+      radial-gradient(1100px 520px at 85% -120px, rgb(168 220 125 / 0.45), transparent 65%),
+      radial-gradient(900px 480px at -10% 0%, rgb(253 230 138 / 0.35), transparent 60%),
+      linear-gradient(180deg, #f4fbe9 0%, #eef7e6 320px, #f7fbf1 100%);
+    background-attachment: fixed;
   }
 
   /* Headings ride the display face with the dealt tight tracking. */
@@ -74,35 +79,42 @@
   /* The one button pair. Buttons step up 1px on hover, press flat on
      click; 44px minimum height for field use. */
   .btn-primary {
-    @apply inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-150 hover:-translate-y-px hover:bg-brand-800 active:translate-y-0 active:bg-brand-900 disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-brand-700 to-leaf-600 px-6 py-2.5 text-sm font-semibold text-white shadow-md shadow-leaf-700/30 transition-[background-color,transform,box-shadow] duration-150 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-leaf-700/40 active:translate-y-0 disabled:pointer-events-none disabled:opacity-50;
   }
   .btn-secondary {
-    @apply inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-stone-300 bg-white px-5 py-2.5 text-sm font-semibold text-ink shadow-sm transition-[background-color,border-color,color,transform] duration-150 hover:-translate-y-px hover:border-brand-600 hover:text-brand-800 active:translate-y-0 disabled:pointer-events-none disabled:opacity-50;
+    @apply inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-2 rounded-full border border-leaf-300 bg-white/90 px-6 py-2.5 text-sm font-semibold text-leaf-900 shadow-sm transition-[background-color,border-color,color,transform] duration-150 hover:-translate-y-0.5 hover:border-leaf-500 hover:bg-leaf-50 active:translate-y-0 disabled:pointer-events-none disabled:opacity-50;
   }
 
   /* The one card: hairline border, soft radius, quiet shadow. Linked
      cards lift 2px on hover. */
   .card {
-    @apply rounded-xl border border-stone-200 bg-white shadow-sm;
+    @apply rounded-3xl border border-leaf-200/90 bg-white/95 shadow-md shadow-leaf-900/5;
   }
   .card-hover {
-    @apply transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md;
+    @apply transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-leaf-400 hover:shadow-xl hover:shadow-leaf-700/15;
+  }
+  /* Photo hero band (Home) + reusable green page band */
+  .hero-photo {
+    @apply relative overflow-hidden rounded-[2rem] shadow-2xl shadow-leaf-900/30;
+  }
+  .hero-photo img {
+    @apply absolute inset-0 h-full w-full object-cover;
   }
 
   /* Form field on-system (ring replaces the outline it suppresses). */
   .field {
-    @apply w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-brand-600 focus:outline-none focus:ring-2 focus:ring-brand-600/30;
+    @apply w-full rounded-2xl border border-leaf-300 bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint focus:border-leaf-600 focus:outline-none focus:ring-2 focus:ring-leaf-500/30;
   }
 
   /* Small green section label used above headings. */
   .eyebrow {
-    @apply text-xs font-bold uppercase tracking-wider text-brand-700;
+    @apply inline-flex items-center gap-1.5 rounded-full bg-leaf-100 px-3 py-1 text-xs font-bold uppercase tracking-wider text-leaf-800;
   }
 
   /* Nav links: quiet text, underline draws in on hover; the current
      page keeps its underline. */
   .nav-link {
-    @apply relative inline-flex min-h-[44px] shrink-0 cursor-pointer items-center whitespace-nowrap px-2 text-xs font-medium text-ink-muted transition-colors hover:text-ink sm:px-2.5 sm:text-sm;
+    @apply relative inline-flex min-h-[44px] shrink-0 cursor-pointer items-center whitespace-nowrap rounded-full px-2.5 text-xs font-medium text-leaf-100/90 transition-colors hover:bg-white/10 hover:text-white sm:px-3 sm:text-sm;
   }
   .nav-link::after {
     content: '';
@@ -112,7 +124,7 @@
     bottom: 0.45rem;
     height: 2px;
     border-radius: 2px;
-    background: #047857;
+    background: #fbbf24;
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 200ms ease;
@@ -122,7 +134,7 @@
     transform: scaleX(1);
   }
   .nav-link[aria-current='page'] {
-    @apply font-semibold text-brand-800;
+    @apply bg-white/15 font-semibold text-white;
   }
 }
 
@@ -183,4 +195,12 @@
    phones. 'clip' (unlike 'hidden') keeps position: sticky working. */
 body {
   overflow-x: clip;
+}
+
+/* Green redesign: inner-page headings ride deep leaf green */
+#main-content h1:not(.text-white) {
+  color: #26481a;
+}
+#main-content h2 {
+  color: #2c541c;
 }

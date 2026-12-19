@@ -35,7 +35,7 @@ export default function Navbar({ activeTab, setActiveTab, healthInfo }) {
   ];
 
   return (
-    <header className="bg-white border-b border-stone-200 sticky top-0 z-50">
+    <header className="bg-gradient-to-r from-brand-950 via-leaf-900 to-brand-900 border-b border-leaf-700/60 shadow-lg shadow-leaf-900/20 sticky top-0 z-50">
       <div className="wrap-x">
         <div className="flex items-center justify-between h-16 gap-2">
           {/* Brand */}
@@ -54,10 +54,10 @@ export default function Navbar({ activeTab, setActiveTab, healthInfo }) {
             />
             <div>
               <div className="flex items-center space-x-1.5">
-                <span className="font-display font-bold text-base sm:text-lg text-ink tracking-display">
-                  ClimateRice<span className="text-brand-700">-AI</span>
+                <span className="font-display font-bold text-base sm:text-lg text-white tracking-display">
+                  ClimateRice<span className="text-sun-400">-AI</span>
                 </span>
-                <span className="hidden lg:inline-flex items-center gap-1 text-[11px] bg-emerald-50 text-emerald-800 border border-emerald-200 px-1.5 py-0.5 rounded font-medium">
+                <span className="hidden lg:inline-flex items-center gap-1 text-[11px] bg-white/10 text-leaf-100 border border-white/25 px-1.5 py-0.5 rounded font-medium">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
                   Kharif 2026 · Live
                 </span>
@@ -86,17 +86,17 @@ export default function Navbar({ activeTab, setActiveTab, healthInfo }) {
           {/* API Status Indicator with Cold-Start friendly state */}
           <div role="status" aria-live="polite" className="flex items-center space-x-2 text-xs shrink-0">
             {isChecking ? (
-              <div className="flex items-center space-x-1.5 text-ink-muted font-medium text-[11px]">
+              <div className="flex items-center space-x-1.5 text-leaf-100 font-medium text-[11px]">
                 <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
                 <span className="hidden sm:inline">{slowCheck ? 'Waking server… (~30–60 s)' : 'Connecting…'}</span>
               </div>
             ) : isOnline ? (
-              <div className="flex items-center space-x-1.5 text-ink font-medium text-[11px]">
+              <div className="flex items-center space-x-1.5 text-white font-medium text-[11px]">
                 <span className="h-2 w-2 rounded-full bg-emerald-600 ring-2 ring-emerald-100"></span>
                 <span>API Online</span>
               </div>
             ) : (
-              <div className="flex items-center space-x-1.5 text-rose-700 font-medium text-[11px]">
+              <div className="flex items-center space-x-1.5 text-rose-200 font-medium text-[11px]">
                 <span className="h-2 w-2 rounded-full bg-rose-500 ring-2 ring-rose-100"></span>
                 <span>API Offline</span>
               </div>

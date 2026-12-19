@@ -53,19 +53,26 @@ export default function HomePage({ onNavigate }) {
   ];
 
   return (
-    <div className="space-y-16 py-8 sm:py-12">
-      {/* Hero Section */}
-      <section className="hero-enter text-center max-w-3xl mx-auto space-y-6">
-        <div className="inline-flex items-center space-x-2 bg-emerald-50 text-emerald-800 border border-emerald-200/80 px-3 py-1 rounded-full text-xs font-semibold">
+    <div className="space-y-14 py-4 sm:py-8">
+      {/* Hero Section — green photo band */}
+      <section className="hero-enter hero-photo text-center">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Terrace_field_yunnan_china_denoised.jpg/1280px-Terrace_field_yunnan_china_denoised.jpg"
+          alt="Lush green terraced rice fields"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-brand-950/70 via-leaf-900/55 to-brand-950/80" aria-hidden="true" />
+        <div className="relative mx-auto max-w-3xl space-y-6 px-5 py-12 sm:px-8 sm:py-16">
+        <div className="inline-flex items-center space-x-2 bg-white/15 text-leaf-50 border border-white/30 backdrop-blur px-3 py-1 rounded-full text-xs font-semibold">
           <span>Live Season · Kharif 2026 — 25 Districts</span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-stone-900 tracking-tight leading-tight">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight drop-shadow">
           Climate-Aware Multimodal <br className="hidden sm:block" />
-          <span className="text-emerald-700">Rice Yield Prediction</span>
+          <span className="text-sun-300">Rice Yield Prediction</span>
         </h1>
 
-        <p className="text-base sm:text-lg text-stone-600 leading-relaxed max-w-2xl mx-auto">
+        <p className="text-base sm:text-lg text-leaf-50/95 leading-relaxed max-w-2xl mx-auto">
           Predict rice yield using weather, soil, and historical agricultural information with dynamic cross-modal attention and calibrated predictive intervals — with measured satellite vegetation data tracked alongside as season context.
         </p>
 
@@ -94,11 +101,12 @@ export default function HomePage({ onNavigate }) {
             ['85.42%', 'calibrated coverage'],
             ['2024', 'recorded data through'],
           ].map(([num, label], i) => (
-            <div key={label} className={`px-5 ${i > 0 ? 'border-l border-stone-200' : ''}`}>
-              <div className="text-xl sm:text-2xl font-extrabold text-emerald-800 font-mono">{num}</div>
-              <div className="text-[11px] uppercase tracking-wider text-stone-500 font-medium">{label}</div>
+            <div key={label} className={`px-5 ${i > 0 ? 'border-l border-white/30' : ''}`}>
+              <div className="text-xl sm:text-2xl font-extrabold text-sun-300 font-mono">{num}</div>
+              <div className="text-[11px] uppercase tracking-wider text-leaf-100/90 font-medium">{label}</div>
             </div>
           ))}
+        </div>
         </div>
       </section>
 
@@ -120,10 +128,10 @@ export default function HomePage({ onNavigate }) {
                 className="card card-hover p-5 space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <div className="h-10 w-10 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                  <div className="h-11 w-11 rounded-2xl bg-gradient-to-br from-leaf-500 to-brand-700 text-white shadow-md shadow-leaf-700/30 flex items-center justify-center">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <span className="text-[11px] font-medium text-stone-500 bg-stone-100 px-2 py-0.5 rounded">
+                  <span className="text-[11px] font-semibold text-leaf-800 bg-leaf-100 px-2.5 py-1 rounded-full">
                     {m.badge}
                   </span>
                 </div>
@@ -138,7 +146,7 @@ export default function HomePage({ onNavigate }) {
       </section>
 
       {/* How It Works Section */}
-      <section className="card sm:p-10 space-y-8">
+      <section className="card p-6 sm:p-10 space-y-8 bg-gradient-to-br from-white to-leaf-50">
         <div className="text-center max-w-xl mx-auto space-y-1">
           <span className="eyebrow">Pipeline Flow</span>
           <h2 className="text-xl sm:text-2xl font-bold text-stone-900">How It Works</h2>
@@ -150,7 +158,7 @@ export default function HomePage({ onNavigate }) {
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
           {steps.map((s, idx) => (
             <div key={idx} className="space-y-2 relative">
-              <div className="text-2xl font-extrabold text-emerald-700 font-mono">{s.num}</div>
+              <div className="text-2xl font-extrabold text-leaf-600 font-mono">{s.num}</div>
               <h3 className="text-sm font-bold text-stone-900">{s.title}</h3>
               <p className="text-xs text-stone-600 leading-relaxed">{s.desc}</p>
             </div>

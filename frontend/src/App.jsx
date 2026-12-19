@@ -93,16 +93,21 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-stone-200 bg-white py-8 text-center text-xs text-ink-muted mt-auto">
+      <footer className="border-t border-leaf-800 bg-gradient-to-b from-leaf-900 to-brand-950 py-8 text-center text-xs text-leaf-100 mt-auto">
         <div className="wrap-x space-y-2">
-          <p className="font-display font-semibold text-ink text-sm">
+          <p className="font-display font-semibold text-white text-sm">
             ClimateRice-AI &bull; B.Tech CSE Final Year Capstone Project
           </p>
-          <p className="text-ink-muted max-w-xl mx-auto text-xs">
+          <p className="text-leaf-100/90 max-w-xl mx-auto text-xs">
             Climate-Aware Rice Yield Prediction Using Weather, Soil, and Historical Agricultural Features.
           </p>
-          <p className="text-[11px] text-ink-faint pt-1">
+          <p className="text-[11px] text-leaf-200/70 pt-1">
             Engineered with PyTorch 2.6 &bull; XGBoost &bull; FastAPI &bull; SHAP &bull; React & Tailwind CSS
+          </p>
+          <p className="text-[10px] text-leaf-200/60">
+            Hero photo: terrace rice fields by Jialiang Gao,{' '}
+            <a className="underline" href="https://commons.wikimedia.org/wiki/File:Terrace_field_yunnan_china_denoised.jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a>
+            {' '}(CC BY-SA 3.0)
           </p>
         </div>
       </footer>
