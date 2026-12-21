@@ -405,9 +405,9 @@ h3, h4 { font-family: 'Zen Kaku Gothic New', system-ui, sans-serif !important; f
    never fight it; staggered via --reveal-delay set in App.jsx. Stronger
    travel so it is clearly visible at desktop scroll speed. */
 .reveal-init { opacity: 0; }
-.reveal-init.inview { animation: reveal-in .8s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--reveal-delay, 0ms); }
+.reveal-init.inview { animation: reveal-in .95s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--reveal-delay, 0ms); will-change: transform, opacity; }
 @keyframes reveal-in {
-  from { opacity: 0; transform: translateY(46px) scale(.98) rotate(.4deg); }
+  from { opacity: 0; transform: translateY(72px) scale(.96) rotate(.6deg); }
   to { opacity: 1; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .reveal-init { opacity:1 !important; } .reveal-init.inview { animation:none !important; } }

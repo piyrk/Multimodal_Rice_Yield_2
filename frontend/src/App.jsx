@@ -56,11 +56,11 @@ export default function App() {
         });
         io.unobserve(e.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+    }, { threshold: 0.08, rootMargin: '0px 0px -18% 0px' });
     let n = 0;
     const watch = (el) => {
       if (el.classList.contains('reveal-init')) return;
-      el.style.setProperty('--reveal-delay', `${(n++ % 4) * 90}ms`);
+      el.style.setProperty('--reveal-delay', `${(n++ % 4) * 120}ms`);
       el.classList.add('reveal-init');
       io.observe(el);
     };
