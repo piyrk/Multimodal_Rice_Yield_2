@@ -129,7 +129,7 @@ export default function BenchmarkPage() {
       </div>
 
       {/* Extended Observational Panel (recorded yields to 2024) */}
-      <div className="card space-y-4">
+      <div className="card p-5 sm:p-6 space-y-4">
         <div>
           <span className="text-xs font-mono font-bold text-emerald-800 uppercase tracking-wider">
             Extended Observational Panel — Recorded Yields to 2024 (N = 427)
@@ -188,7 +188,7 @@ export default function BenchmarkPage() {
       </div>
 
       {/* Hypothesis Confirmation Card (Benchmark) */}
-      <div className="card space-y-4">
+      <div className="card p-5 sm:p-6 space-y-4">
         <div className="flex items-center space-x-3">
           <div className="h-10 w-10 rounded-xl bg-stone-100 text-emerald-700 flex items-center justify-center border border-stone-200">
             <Award aria-hidden="true" className="h-5 w-5" />
@@ -229,7 +229,7 @@ export default function BenchmarkPage() {
       </div>
 
       {/* Feature Ablation Chart */}
-      <div className="card space-y-4">
+      <div className="card p-5 sm:p-6 space-y-4">
         <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-1">
           <div>
             <h3 className="text-base font-bold text-stone-900">
@@ -260,7 +260,7 @@ export default function BenchmarkPage() {
       {/* Dual Ablation Tables Grid */}
       <div className="grid lg:grid-cols-2 gap-6">
         {/* Table 1 */}
-        <div className="card space-y-4">
+        <div className="card p-5 sm:p-6 space-y-4">
           <div>
             <h3 className="text-sm font-bold text-stone-900">
               1. Modality Ablation — XGBoost (calibrated benchmark, N=504)
@@ -292,7 +292,7 @@ export default function BenchmarkPage() {
         </div>
 
         {/* Table 2 */}
-        <div className="card space-y-4">
+        <div className="card p-5 sm:p-6 space-y-4">
           <div>
             <h3 className="text-sm font-bold text-stone-900">
               2. Modality Ablation — FusionNet (calibrated benchmark, N=504)
@@ -325,7 +325,7 @@ export default function BenchmarkPage() {
       </div>
 
       {/* Model Family Benchmarks */}
-      <div className="card space-y-4">
+      <div className="card p-5 sm:p-6 space-y-4">
         <div className="flex justify-between items-center">
           <div>
             <h3 className="text-sm font-bold text-stone-900">

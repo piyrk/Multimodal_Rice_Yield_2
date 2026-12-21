@@ -65,7 +65,7 @@ export default function MapPage({ locations, onSelectDistrict }) {
 
           <div className="map-frame relative overflow-hidden rounded-[1.4rem] border-2 border-leaf-200">
             <MapContainer
-              center={[22.5937, 82.9629]}
+              center={[21.9, 82.9629]}
               zoom={5}
               scrollWheelZoom={false}
               className="h-full w-full"

@@ -760,7 +760,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
       {/* Main Two-Column Layout */}
       <div className="grid lg:grid-cols-12 gap-8 items-start">
         {/* LEFT PANEL: Inputs (7 cols) */}
-        <div className="lg:col-span-7 card sm:p-6 space-y-6">
+        <div className="lg:col-span-7 card p-4 sm:p-6 space-y-6">
           <div className="flex items-center justify-between border-b border-stone-100 pb-3">
             <div>
               <h2 className="text-lg font-bold text-stone-900">Prediction Inputs</h2>
@@ -1308,7 +1308,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
         </div>
 
         {/* RIGHT PANEL: Prediction Result (5 cols) */}
-        <div className="lg:col-span-5 space-y-6">
+        <div className="lg:col-span-5 space-y-6 lg:sticky lg:top-24">
           {result ? (
             <div className="card p-6 space-y-6">
               {/* Header */}
@@ -1608,7 +1608,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
       </div>
 
       {/* Section 12: Comprehensive Model Mechanics & Properties */}
-      <div className="card sm:p-8 space-y-6">
+      <div className="card p-5 sm:p-8 space-y-6">
         <div className="border-b border-stone-100 pb-4">
           <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
             <Cpu aria-hidden="true" className="h-3.5 w-3.5" />

@@ -401,8 +401,36 @@ h3, h4 { font-family: 'Zen Kaku Gothic New', system-ui, sans-serif !important; f
 .card-hover:hover { box-shadow: 7px 8px 0 var(--ink-black) !important; }
 .btn-primary, .btn-secondary { box-shadow: 3px 3px 0 var(--ink-black) !important; font-weight: 700; }
 .manga-stat { box-shadow: 4px 4px 0 var(--ink-black); }
-/* Reveal: transition on the element itself (was only on .inview and was
-   overridden by .card's !important transition, so it snapped invisibly). */
-.reveal-init { opacity: 0; transform: translateY(30px); transition: opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1) !important; will-change: opacity, transform; }
-.reveal-init.inview { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal-init { opacity:1 !important; transform:none !important; transition:none !important; } }
+/* Reveal: keyframe animation (not transition) so card hover transitions
+   never fight it; staggered via --reveal-delay set in App.jsx. Stronger
+   travel so it is clearly visible at desktop scroll speed. */
+.reveal-init { opacity: 0; }
+.reveal-init.inview { animation: reveal-in .8s cubic-bezier(.22,1,.36,1) both; animation-delay: var(--reveal-delay, 0ms); }
+@keyframes reveal-in {
+  from { opacity: 0; transform: translateY(46px) scale(.98) rotate(.4deg); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .reveal-init { opacity:1 !important; } .reveal-init.inview { animation:none !important; } }
+
+/* Dimension + readability fix 2026-12-21 (browser review of live site):
+   Benchmark titles clipped (cards had no padding — fixed in JSX), Home
+   stats 3+1 orphan (grid in JSX), Predict right void (sticky in JSX).
+   Here: darken pale grey small text site-wide, relax headline leading,
+   Map tile loading state + attribution breathing room. */
+h1, h2 { line-height: 1.08; }
+#main-content .text-stone-400 { color: #78716c !important; }
+#main-content .text-stone-500 { color: #57534e !important; }
+#main-content .text-stone-600 { color: #44403c !important; }
+#main-content .placeholder\:text-ink-faint::placeholder { color: #78716c; }
+.manga-footer .text-leaf-200\/70, .manga-footer .text-leaf-200\/60 { color: #c9d6b8 !important; }
+/* Map: visible loading backdrop until tiles paint; attribution inset. */
+.map-frame { background:
+  repeating-linear-gradient(45deg, #eef3df 0 14px, #e4edcf 14px 28px); }
+.map-frame::before {
+  content: 'Loading map tiles…'; position: absolute; inset: 0;
+  display: grid; place-items: center; z-index: 0;
+  font-family: 'JetBrains Mono', monospace; font-size: .75rem;
+  letter-spacing: .08em; color: #57534e;
+}
+.map-frame .leaflet-container { position: relative; z-index: 1; border-radius: inherit; }
+.map-frame .leaflet-control-attribution { margin: 0 6px 6px 0; border-radius: 6px; padding: 1px 6px; }

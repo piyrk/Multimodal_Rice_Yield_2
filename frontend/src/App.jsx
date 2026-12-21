@@ -32,7 +32,11 @@ export default function App() {
   // Animatic layer (design only): scroll-reveal panels + count-up numbers.
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const els = document.querySelectorAll('#main-content section, #main-content .card, #main-content .manga-stat');
+    // Observe cards/panels, NOT whole <section> containers: on desktop a
+    // tall section is already intersecting at load, so it fired instantly
+    // and nothing appeared to animate on scroll.
+    const SEL = '#main-content .card, #main-content .manga-stat, #main-content .page-band';
+    const els = document.querySelectorAll(SEL);
     if (reduced || !('IntersectionObserver' in window)) return;
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
@@ -52,11 +56,17 @@ export default function App() {
         });
         io.unobserve(e.target);
       });
-    }, { threshold: 0.01, rootMargin: '0px 0px -8% 0px' });
-    const watch = (el) => { if (!el.classList.contains('reveal-init')) { el.classList.add('reveal-init'); io.observe(el); } };
+    }, { threshold: 0.12, rootMargin: '0px 0px -10% 0px' });
+    let n = 0;
+    const watch = (el) => {
+      if (el.classList.contains('reveal-init')) return;
+      el.style.setProperty('--reveal-delay', `${(n++ % 4) * 90}ms`);
+      el.classList.add('reveal-init');
+      io.observe(el);
+    };
     els.forEach(watch);
     const mo = new MutationObserver(() => {
-      document.querySelectorAll('#main-content section, #main-content .card, #main-content .manga-stat').forEach(watch);
+      document.querySelectorAll(SEL).forEach(watch);
     });
     const main = document.getElementById('main-content');
     if (main) mo.observe(main, { childList: true, subtree: true });

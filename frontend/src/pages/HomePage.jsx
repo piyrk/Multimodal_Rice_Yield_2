@@ -96,14 +96,14 @@ export default function HomePage({ onNavigate }) {
         </div>
 
         {/* Trust strip: the numbers a first-time visitor should see */}
-        <div className="flex flex-wrap items-stretch justify-center gap-y-3 pt-4 text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-y-4 pt-4 text-center">
           {[
             ['25', 'districts served', ''],
             ['427', 'recorded panel records', ''],
             ['85.42', 'calibrated coverage', '%'],
             ['2024', 'recorded data through', ''],
           ].map(([num, label, suffix], i) => (
-            <div key={label} className={`px-5 ${i > 0 ? 'border-l border-white/30' : ''}`}>
+            <div key={label} className={`px-2 sm:px-5 ${i > 0 ? 'sm:border-l sm:border-white/30' : ''}`}>
               <div className="font-display text-2xl sm:text-4xl text-sun-300" data-count={num} data-suffix={suffix}>{num}{suffix}</div>
               <div className="text-[11px] uppercase tracking-wider text-leaf-100/90 font-medium">{label}</div>
             </div>
