@@ -171,19 +171,19 @@ export default function DashboardPage() {
 
       {/* Selectors */}
       <div className="card p-4 flex flex-col sm:flex-row sm:items-center sm:flex-wrap gap-3">
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 w-full sm:w-auto">
           <span className="text-xs font-bold uppercase tracking-wider text-stone-500">District:</span>
           <select
             value={selectedDistrict}
             onChange={(e) => setSelectedDistrict(e.target.value)}
-            className="bg-stone-50 border border-stone-300 rounded-lg px-3 py-1.5 text-xs font-bold text-stone-900 focus:bg-white focus:ring-2 focus:ring-brand-600 cursor-pointer min-w-[220px]"
+            className="bg-stone-50 border border-stone-300 rounded-lg px-3 py-1.5 text-xs font-bold text-stone-900 focus:bg-white focus:ring-2 focus:ring-brand-600 cursor-pointer flex-1 min-w-0 w-full sm:w-auto sm:min-w-[220px] max-w-full"
           >
             {districts.map((d) => (
               <option key={d} value={d}>{d} ({SEASON_ESTIMATES['2026'][d].state_name})</option>
             ))}
           </select>
         </div>
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 w-full sm:w-auto">
           <span className="text-xs font-bold uppercase tracking-wider text-stone-500">Season:</span>
           {['2026', '2025', '2024', '2023', '2022'].map((y) => (
             <button

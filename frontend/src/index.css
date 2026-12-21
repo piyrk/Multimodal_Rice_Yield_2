@@ -434,3 +434,25 @@ h1, h2 { line-height: 1.08; }
 }
 .map-frame .leaflet-container { position: relative; z-index: 1; border-radius: inherit; }
 .map-frame .leaflet-control-attribution { margin: 0 6px 6px 0; border-radius: 6px; padding: 1px 6px; }
+
+/* Mobile horizontal-overflow fix 2026-12-21 (phone screenshot: page wider
+   than screen, left edge clipped). Root causes: season-pill row and
+   district select could not shrink (flex min-width:auto), grid/flex
+   children kept min-content width, rotated marquee + hard shadows
+   spilled past the viewport, and only body (not html) clipped x. */
+html, body { overflow-x: clip; max-width: 100%; }
+#root, #main-content { min-width: 0; max-width: 100%; }
+.wrap-x { box-sizing: border-box; }
+#main-content .grid > *, #main-content .flex > * { min-width: 0; }
+.card, .page-band, .manga-stat, .hero-photo, .marquee { max-width: 100%; min-width: 0; }
+#main-content select, #main-content input, #main-content textarea { max-width: 100%; }
+#main-content img, #main-content svg, #main-content table { max-width: 100%; }
+.marquee { transform: none; }
+@media (max-width: 639px) {
+  .page-band { padding: 1.15rem 1rem; box-shadow: 5px 5px 0 var(--ink-black); }
+  .page-band h1 { font-size: clamp(1.9rem, 10vw, 2.6rem); overflow-wrap: break-word; }
+  .card { box-shadow: 3px 3px 0 var(--ink-black) !important; }
+  .manga-stat { padding: .8rem; box-shadow: 3px 3px 0 var(--ink-black); }
+  .manga-stat .stat-num { font-size: clamp(1.55rem, 8vw, 2.2rem); overflow-wrap: anywhere; }
+  .eyebrow { max-width: 100%; white-space: normal; }
+}

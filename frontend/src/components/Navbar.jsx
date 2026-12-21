@@ -42,7 +42,7 @@ export default function Navbar({ activeTab, setActiveTab, healthInfo }) {
           <button
             type="button"
             aria-label="ClimateRice-AI — go to Home"
-            className="flex min-h-[44px] items-center space-x-2.5 cursor-pointer select-none shrink-0 rounded-lg"
+            className="flex min-h-[44px] items-center space-x-2.5 cursor-pointer select-none shrink-0 min-w-0 rounded-lg"
             onClick={() => setActiveTab('home')}
           >
             <img
@@ -66,7 +66,7 @@ export default function Navbar({ activeTab, setActiveTab, healthInfo }) {
           </button>
 
           {/* Navigation Links (scrollable on smaller devices) */}
-          <nav aria-label="Main" className="flex items-center space-x-0.5 overflow-x-auto no-scrollbar py-1 min-w-0">
+          <nav aria-label="Main" className="flex flex-1 items-center space-x-0.5 overflow-x-auto no-scrollbar py-1 min-w-0">
             {navItems.map((item) => {
               const active = activeTab === item.id;
               return (
@@ -93,12 +93,12 @@ export default function Navbar({ activeTab, setActiveTab, healthInfo }) {
             ) : isOnline ? (
               <div className="flex items-center space-x-1.5 text-ink font-bold text-[11px] font-mono">
                 <span className="h-2 w-2 rounded-full bg-emerald-600 ring-2 ring-emerald-100"></span>
-                <span>API Online</span>
+                <span className="hidden min-[480px]:inline">API Online</span>
               </div>
             ) : (
               <div className="flex items-center space-x-1.5 text-rose-700 font-bold text-[11px] font-mono">
                 <span className="h-2 w-2 rounded-full bg-rose-500 ring-2 ring-rose-100"></span>
-                <span>API Offline</span>
+                <span className="hidden min-[480px]:inline">API Offline</span>
               </div>
             )}
           </div>

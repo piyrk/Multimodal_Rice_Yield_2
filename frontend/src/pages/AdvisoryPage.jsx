@@ -217,12 +217,12 @@ export default function AdvisoryPage({ onNavigate }) {
 
       {/* District Context Selector Bar */}
       <div className="card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center space-x-2">
+        <div className="flex flex-wrap items-center gap-2 min-w-0 w-full sm:w-auto">
           <span className="text-xs font-bold uppercase tracking-wider text-stone-500">Active Location Context:</span>
           <select
             value={selectedDistrict}
             onChange={(e) => setSelectedDistrict(e.target.value)}
-            className="bg-stone-50 border border-stone-300 rounded-lg px-3 py-1.5 text-xs font-bold text-stone-900 focus:bg-white focus:ring-2 focus:ring-brand-600 cursor-pointer min-w-[210px]"
+            className="bg-stone-50 border border-stone-300 rounded-lg px-3 py-1.5 text-xs font-bold text-stone-900 focus:bg-white focus:ring-2 focus:ring-brand-600 cursor-pointer flex-1 min-w-0 w-full sm:w-auto sm:min-w-[210px] max-w-full"
           >
             {Object.keys(DISTRICT_PROFILES).map((dist) => (
               <option key={dist} value={dist}>
@@ -231,7 +231,7 @@ export default function AdvisoryPage({ onNavigate }) {
             ))}
           </select>
         </div>
-        <div className="flex items-center space-x-3 text-xs text-stone-600 font-mono">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-stone-600 font-mono min-w-0">
           <span>Zone: <strong>{profile.agro_ecological_zone}</strong></span>
           <span>&bull;</span>
           <span>Irrigation: <strong>{Math.round((profile.irrigation_ratio || 0.7) * 100)}%</strong></span>
