@@ -260,3 +260,116 @@ body {
 /* Buttons/fields: stronger green presence, focus stays visible. */
 .btn-primary { background-image: linear-gradient(100deg, #14532d, #3f7d1e 60%, #65a30d); }
 .field:focus { box-shadow: 0 0 0 4px rgb(101 163 13 / .22); }
+
+/* ================================================================== */
+/* Komi-inspired manga redesign (2026-12-21) — ORIGINAL design layer.  */
+/* Cream paper, near-black ink, Anton display, thick borders, hard     */
+/* offset shadows, halftone dots, animatic motion. Theme only: no      */
+/* data, numbers, API, routes or logic changed. Map sizing untouched.  */
+/* ================================================================== */
+:root { --cream:#f1eadc; --ink-black:#0c0a07; --manga-green:#2f6b1e; --manga-sun:#f5b301; }
+body {
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(rgb(12 10 7 / .07) 1px, transparent 1.4px),
+    linear-gradient(180deg, #f6f0df 0%, var(--cream) 340px, #efe6d2 100%);
+  background-size: 22px 22px, 100% 100%;
+  background-attachment: fixed;
+  font-family: 'Zen Kaku Gothic New', system-ui, sans-serif;
+}
+h1, h2, h3, h4 { font-family: Anton, 'Zen Kaku Gothic New', sans-serif; letter-spacing: .01em; text-transform: uppercase; font-weight: 400; }
+#main-content h1:not(.text-white) { color: var(--ink-black); }
+#main-content h2 { color: var(--ink-black); }
+#main-content section > h2::after, #main-content .card > h2::after {
+  width: 3.5rem; height: 6px; border-radius: 0;
+  background: repeating-linear-gradient(90deg, var(--ink-black) 0 10px, var(--manga-sun) 10px 20px);
+}
+::selection { background: var(--manga-sun); color: var(--ink-black); }
+:focus-visible { outline: 3px solid var(--ink-black); outline-offset: 2px; }
+
+/* Manga panels: thick ink border + hard offset shadow everywhere. */
+.card {
+  border: 2.5px solid var(--ink-black) !important;
+  border-radius: 1rem !important;
+  background: #fffdf6 !important;
+  background-image: none !important;
+  box-shadow: 6px 6px 0 var(--ink-black) !important;
+}
+.card-hover { transition: transform .18s ease, box-shadow .18s ease !important; }
+.card-hover:hover { transform: translate(-2px,-4px) rotate(-.3deg); box-shadow: 10px 12px 0 var(--ink-black) !important; }
+.hero-photo { border: 3px solid var(--ink-black); border-radius: 1.25rem; box-shadow: 10px 10px 0 var(--ink-black); }
+.page-band {
+  border: 3px solid var(--ink-black); border-radius: 1.25rem;
+  box-shadow: 8px 8px 0 var(--ink-black);
+  background:
+    radial-gradient(rgb(255 255 255 / .16) 1.2px, transparent 1.8px),
+    linear-gradient(120deg, #0c0a07 0%, #1d3312 55%, #2f6b1e 100%);
+  background-size: 18px 18px, 100% 100%;
+}
+.page-band h1 { text-transform: uppercase; }
+
+/* Buttons: ink-bordered, hard shadow, press-flat. */
+.btn-primary {
+  border: 2.5px solid var(--ink-black) !important; border-radius: .8rem !important;
+  background: var(--manga-green) !important; color: #fff !important;
+  box-shadow: 4px 4px 0 var(--ink-black) !important; font-weight: 900;
+  transition: transform .12s ease, box-shadow .12s ease !important;
+}
+.btn-primary:hover { transform: translate(-1px,-2px); box-shadow: 6px 7px 0 var(--ink-black) !important; }
+.btn-primary:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink-black) !important; }
+.btn-secondary {
+  border: 2.5px solid var(--ink-black) !important; border-radius: .8rem !important;
+  background: var(--cream) !important; color: var(--ink-black) !important;
+  box-shadow: 4px 4px 0 var(--ink-black) !important; font-weight: 900;
+  transition: transform .12s ease, box-shadow .12s ease !important;
+}
+.btn-secondary:hover { transform: translate(-1px,-2px); box-shadow: 6px 7px 0 var(--ink-black) !important; }
+.btn-secondary:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink-black) !important; }
+.field { border: 2px solid var(--ink-black) !important; border-radius: .7rem !important; background:#fffdf6 !important; }
+.field:focus { box-shadow: 4px 4px 0 var(--manga-sun) !important; }
+.eyebrow {
+  border: 2px solid var(--ink-black); border-radius: 0 !important;
+  background: var(--manga-sun) !important; color: var(--ink-black) !important;
+  font-family: 'JetBrains Mono', monospace; box-shadow: 3px 3px 0 var(--ink-black);
+  transform: rotate(-1deg);
+}
+
+/* Navbar on cream (classes in Navbar.jsx point here via .manga-nav). */
+.manga-nav { background: var(--cream) !important; border-bottom: 3px solid var(--ink-black) !important; box-shadow: 0 4px 0 rgb(12 10 7 / .12) !important; }
+.manga-nav .nav-link { color: var(--ink-black) !important; font-weight: 700; border-radius: .6rem; }
+.manga-nav .nav-link:hover { background: #fffdf6 !important; }
+.manga-nav .nav-link[aria-current='page'] { background: var(--ink-black) !important; color: var(--cream) !important; }
+.manga-nav .nav-link::after { background: var(--manga-sun); height: 3px; border-radius: 0; }
+.manga-footer { background: var(--ink-black) !important; border-top: 4px solid var(--manga-sun) !important; color: #e9e2cf !important; }
+
+/* Tables: ink header, zebra cream. */
+#main-content thead th { background: var(--ink-black) !important; color: var(--cream) !important; font-family:'JetBrains Mono',monospace; }
+#main-content tbody tr:nth-child(even) { background: #f6efdc; }
+#main-content tbody tr:hover { background: #fdeec3; }
+
+/* ---- Animatic styles ---- */
+/* Scroll reveal (App.jsx observer adds .inview; no-JS/reduced-motion safe) */
+.reveal-init { opacity: 0; transform: translateY(26px) rotate(.4deg); }
+.reveal-init.inview { opacity: 1; transform: none; transition: opacity .55s ease, transform .55s cubic-bezier(.22,1.2,.36,1); }
+/* Kinetic headline entrance */
+@keyframes kinetic-in { 0%{opacity:0;transform:translateY(34px) skewY(2deg)} 60%{opacity:1;transform:translateY(-4px) skewY(-1deg)} 100%{opacity:1;transform:none} }
+.kinetic { animation: kinetic-in .7s cubic-bezier(.22,1.2,.36,1) both; }
+.kinetic-delay { animation: kinetic-in .7s .15s cubic-bezier(.22,1.2,.36,1) both; }
+/* Marquee ticker */
+.marquee { overflow: hidden; border: 3px solid var(--ink-black); background: var(--ink-black); color: var(--cream); box-shadow: 6px 6px 0 rgb(12 10 7 / .25); transform: rotate(-.6deg); }
+.marquee-track { display: flex; gap: 2.5rem; width: max-content; padding: .55rem 0; animation: marquee-slide 22s linear infinite; font-family: Anton, sans-serif; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap; }
+.marquee-track span:nth-child(even) { color: var(--manga-sun); }
+@keyframes marquee-slide { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+/* Manga stat panels + interval bar (dashboard showpiece) */
+.manga-stat { border: 2.5px solid var(--ink-black); background:#fffdf6; box-shadow:5px 5px 0 var(--ink-black); border-radius:1rem; padding:1rem; }
+.manga-stat .stat-num { font-family: Anton, sans-serif; font-size: clamp(1.9rem, 6vw, 3rem); line-height:1; color: var(--ink-black); }
+.manga-stat .stat-label { font-family:'JetBrains Mono',monospace; font-size:.65rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:#5c5546; }
+.interval-track { position:relative; height:16px; border:2.5px solid var(--ink-black); background: repeating-linear-gradient(45deg,#f1eadc 0 8px,#e7dcbf 8px 16px); border-radius:999px; overflow:hidden; }
+.interval-fill { position:absolute; top:0; bottom:0; background: var(--manga-green); border-left:2.5px solid var(--ink-black); border-right:2.5px solid var(--ink-black); transition: left .8s ease, width .8s ease; }
+.interval-dot { position:absolute; top:50%; width:14px; height:14px; border-radius:50%; background:var(--manga-sun); border:2.5px solid var(--ink-black); transform:translate(-50%,-50%); transition:left .8s ease; }
+.speed-lines { background-image: repeating-linear-gradient(115deg, rgb(12 10 7 / .06) 0 2px, transparent 2px 14px); }
+@media (prefers-reduced-motion: reduce) {
+  .reveal-init { opacity:1 !important; transform:none !important; }
+  .kinetic, .kinetic-delay, .marquee-track { animation: none !important; }
+  .card-hover:hover { transform:none; }
+}

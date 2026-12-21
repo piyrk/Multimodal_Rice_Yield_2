@@ -29,6 +29,34 @@ export default function App() {
     window.scrollTo(0, 0);
   }, [activeTab]);
 
+  // Animatic layer (design only): scroll-reveal panels + count-up numbers.
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const els = document.querySelectorAll('#main-content section, #main-content .card, #main-content .manga-stat');
+    if (reduced || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('inview');
+        e.target.querySelectorAll('[data-count]').forEach((n) => {
+          const target = parseFloat(n.dataset.count);
+          const suffix = n.dataset.suffix || '';
+          const decimals = (n.dataset.count.split('.')[1] || '').length;
+          const t0 = performance.now();
+          const tick = (t) => {
+            const p = Math.min(1, (t - t0) / 900);
+            n.textContent = (target * (1 - Math.pow(1 - p, 3))).toFixed(decimals) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.12 });
+    els.forEach((el) => { el.classList.add('reveal-init'); io.observe(el); });
+    return () => io.disconnect();
+  }, [activeTab]);
+
   useEffect(() => {
     // Initial health and location check
     const fetchStatus = () => {
@@ -93,7 +121,7 @@ export default function App() {
         )}
       </main>
 
-      <footer className="border-t border-leaf-800 bg-gradient-to-b from-leaf-900 to-brand-950 py-8 text-center text-xs text-leaf-100 mt-auto">
+      <footer className="manga-footer py-8 text-center text-xs text-leaf-100 mt-auto">
         <div className="wrap-x space-y-2">
           <p className="font-display font-semibold text-white text-sm">
             ClimateRice-AI &bull; B.Tech CSE Final Year Capstone Project

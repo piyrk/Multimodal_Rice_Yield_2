@@ -155,15 +155,15 @@ export default function DashboardPage() {
   return (
     <div className="space-y-8 py-6 sm:py-8 max-w-6xl mx-auto">
       {/* Header */}
-      <div>
-        <div className="inline-flex items-center space-x-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+      <div className="page-band speed-lines">
+        <span className="eyebrow">
           <Sprout aria-hidden="true" className="h-3.5 w-3.5" />
-          <span>Project 19 — Objective 5: Farmer Dashboard</span>
-        </div>
-        <h1 className="text-2xl sm:text-3xl font-extrabold text-stone-900 tracking-tight mt-2">
+          <span>Project 19 — Objective 5</span>
+        </span>
+        <h1 className="kinetic text-4xl sm:text-6xl mt-3">
           Farmer Dashboard
         </h1>
-        <p className="text-xs sm:text-sm text-stone-600 mt-1 max-w-3xl leading-relaxed">
+        <p className="text-sm sm:text-base text-leaf-50 mt-2 max-w-3xl leading-relaxed font-medium">
           Your district's season at a glance — expected harvest, rainfall, water needs and pest watch,
           from this season's measured weather (NASA POWER, data as of {SEASON_META?.generated_on}).
         </p>
@@ -198,6 +198,30 @@ export default function DashboardPage() {
           ))}
         </div>
         <span className="text-xs text-stone-500 sm:ml-auto">{row.agro_ecological_zone}</span>
+      </div>
+
+      {/* Showpiece stat strip — same measured row values, manga panels */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="manga-stat">
+          <div className="stat-label">Expected harvest · Kharif {selectedYear}{selectedYear > '2024' ? ' (estimate)' : ''}</div>
+          <div className="stat-num" data-count={row.precomputed_estimate_t_ha}>{row.precomputed_estimate_t_ha}</div>
+          <div className="text-[11px] font-bold">tonnes / hectare</div>
+        </div>
+        <div className="manga-stat">
+          <div className="stat-label">Season rainfall</div>
+          <div className="stat-num" data-count={row.rainfall_cumulative_mm}>{row.rainfall_cumulative_mm}</div>
+          <div className="text-[11px] font-bold">mm · {anom > 0 ? `+${anom}` : anom}% vs normal</div>
+        </div>
+        <div className="manga-stat">
+          <div className="stat-label">Longest dry spell</div>
+          <div className="stat-num" data-count={row.consecutive_dry_days}>{row.consecutive_dry_days}</div>
+          <div className="text-[11px] font-bold">days · {row.extreme_heat_days} very hot days</div>
+        </div>
+        <div className="manga-stat">
+          <div className="stat-label">Water status{seasonEnded ? ' · season record' : ''}</div>
+          <div className="font-display text-xl sm:text-2xl uppercase leading-tight pt-1">{water.label}</div>
+          <div className="text-[11px] font-bold">{selectedDistrict} · {row.state_name}</div>
+        </div>
       </div>
 
       {/* Voice bar — listen to the dashboard, or pick the district by voice */}
@@ -254,13 +278,22 @@ export default function DashboardPage() {
           <span className="text-xs font-bold uppercase tracking-wider text-stone-500 flex items-center space-x-1.5">
             <LineChart aria-hidden="true" className="h-4 w-4 text-emerald-700" /> <span>Expected Harvest — Kharif {selectedYear}</span>
           </span>
-          <p className="text-4xl font-extrabold text-stone-900">
+          <p className="font-display text-5xl sm:text-6xl text-ink">
             {row.precomputed_estimate_t_ha} <span className="text-base font-bold text-stone-500">tonnes / hectare</span>
           </p>
           <p className="text-xs text-stone-600">
             Likely range: <strong>{row.precomputed_interval_low} – {row.precomputed_interval_high} t/ha</strong> (calibrated interval).
             District baseline: {Number(row.historical_yield_3yr_mean).toFixed(2)} t/ha (3-year mean of prior seasons).
           </p>
+          <div aria-hidden="true" className="pt-1 pb-1">
+            <div className="interval-track">
+              <div className="interval-fill" style={{ left: `${Math.min(100, (row.precomputed_interval_low / 7) * 100)}%`, width: `${Math.max(2, Math.min(100, ((row.precomputed_interval_high - row.precomputed_interval_low) / 7) * 100))}%` }} />
+              <div className="interval-dot" style={{ left: `${Math.min(100, (row.precomputed_estimate_t_ha / 7) * 100)}%` }} />
+            </div>
+            <div className="flex justify-between font-mono text-[10px] font-bold pt-1">
+              <span>{row.precomputed_interval_low}</span><span>estimate {row.precomputed_estimate_t_ha} t/ha</span><span>{row.precomputed_interval_high}</span>
+            </div>
+          </div>
           <p className="text-[11px] text-amber-800 bg-amber-50 border border-amber-200 rounded-lg p-2">
             {selectedYear <= '2024'
               ? <>A model <strong>estimate</strong> from that season's measured weather (satellite data is tracked alongside as season context). The official recorded yield for Kharif {selectedYear} is published — see the comparison in the tracker below.</>

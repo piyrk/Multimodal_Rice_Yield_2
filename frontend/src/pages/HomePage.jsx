@@ -67,7 +67,7 @@ export default function HomePage({ onNavigate }) {
           <span>Live Season · Kharif 2026 — 25 Districts</span>
         </div>
 
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight drop-shadow">
+        <h1 className="kinetic text-4xl sm:text-6xl md:text-7xl text-white leading-[0.95] drop-shadow-[4px_4px_0_rgba(12,10,7,0.85)]">
           Climate-Aware Multimodal <br className="hidden sm:block" />
           <span className="text-sun-300">Rice Yield Prediction</span>
         </h1>
@@ -96,19 +96,31 @@ export default function HomePage({ onNavigate }) {
         {/* Trust strip: the numbers a first-time visitor should see */}
         <div className="flex flex-wrap items-stretch justify-center gap-y-3 pt-4 text-center">
           {[
-            ['25', 'districts served'],
-            ['427', 'recorded panel records'],
-            ['85.42%', 'calibrated coverage'],
-            ['2024', 'recorded data through'],
-          ].map(([num, label], i) => (
+            ['25', 'districts served', ''],
+            ['427', 'recorded panel records', ''],
+            ['85.42', 'calibrated coverage', '%'],
+            ['2024', 'recorded data through', ''],
+          ].map(([num, label, suffix], i) => (
             <div key={label} className={`px-5 ${i > 0 ? 'border-l border-white/30' : ''}`}>
-              <div className="text-xl sm:text-2xl font-extrabold text-sun-300 font-mono">{num}</div>
+              <div className="font-display text-2xl sm:text-4xl text-sun-300" data-count={num} data-suffix={suffix}>{num}{suffix}</div>
               <div className="text-[11px] uppercase tracking-wider text-leaf-100/90 font-medium">{label}</div>
             </div>
           ))}
         </div>
         </div>
       </section>
+
+      {/* Marquee ticker — animatic strip, existing facts only */}
+      <div className="marquee" aria-hidden="true">
+        <div className="marquee-track">
+          {[0, 1].map((half) => (
+            <span key={half} className="flex gap-10 pr-10">
+              <span>25 Districts</span><span>Kharif 2026 Live</span><span>Calibrated Intervals</span>
+              <span>Weather · Soil · History</span><span>NASA POWER Season Tracking</span><span>85.42% Coverage</span>
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* 4 Modality Cards */}
       <section className="space-y-6">
