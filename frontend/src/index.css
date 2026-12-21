@@ -368,6 +368,21 @@ h1, h2, h3, h4 { font-family: Anton, 'Zen Kaku Gothic New', sans-serif; letter-s
 .interval-fill { position:absolute; top:0; bottom:0; background: var(--manga-green); border-left:2.5px solid var(--ink-black); border-right:2.5px solid var(--ink-black); transition: left .8s ease, width .8s ease; }
 .interval-dot { position:absolute; top:50%; width:14px; height:14px; border-radius:50%; background:var(--manga-sun); border:2.5px solid var(--ink-black); transform:translate(-50%,-50%); transition:left .8s ease; }
 .speed-lines { background-image: repeating-linear-gradient(115deg, rgb(12 10 7 / .06) 0 2px, transparent 2px 14px); }
+/* Fix 2026-12-21: .speed-lines background-image replaced .page-band's dark
+   gradient, leaving white text on cream (unreadable dashboard header).
+   Combine all layers so the dark band always wins. */
+.page-band.speed-lines {
+  background:
+    repeating-linear-gradient(115deg, rgb(255 255 255 / .05) 0 2px, transparent 2px 14px),
+    radial-gradient(rgb(255 255 255 / .16) 1.2px, transparent 1.8px),
+    linear-gradient(120deg, #0c0a07 0%, #1d3312 55%, #2f6b1e 100%);
+  background-size: auto, 18px 18px, 100% 100%;
+  color: #fff;
+}
+.page-band h1, .page-band p { color: #fff !important; }
+/* Hero: dark fallback so white text stays readable even if photo fails. */
+.hero-photo { background: linear-gradient(160deg, #14532d, #2f6b1e 60%, #0c0a07); }
+.hero-title { color: #fff !important; text-shadow: 3px 3px 0 rgb(12 10 7 / .55); }
 @media (prefers-reduced-motion: reduce) {
   .reveal-init { opacity:1 !important; transform:none !important; }
   .kinetic, .kinetic-delay, .marquee-track { animation: none !important; }

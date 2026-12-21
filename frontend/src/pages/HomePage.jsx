@@ -57,9 +57,11 @@ export default function HomePage({ onNavigate }) {
       {/* Hero Section — green photo band */}
       <section className="hero-enter hero-photo text-center">
         <img
-          src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Terrace_field_yunnan_china_denoised.jpg/1280px-Terrace_field_yunnan_china_denoised.jpg"
-          alt="Lush green terraced rice fields"
+          src="/hero-terraces.jpg"
+          alt=""
+          aria-hidden="true"
           loading="eager"
+          onError={(e) => { e.currentTarget.style.display = 'none'; }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-brand-950/70 via-leaf-900/55 to-brand-950/80" aria-hidden="true" />
         <div className="relative mx-auto max-w-3xl space-y-6 px-5 py-12 sm:px-8 sm:py-16">
@@ -67,7 +69,7 @@ export default function HomePage({ onNavigate }) {
           <span>Live Season · Kharif 2026 — 25 Districts</span>
         </div>
 
-        <h1 className="kinetic text-4xl sm:text-6xl md:text-7xl text-white leading-[0.95] drop-shadow-[4px_4px_0_rgba(12,10,7,0.85)]">
+        <h1 className="kinetic hero-title text-4xl sm:text-6xl md:text-7xl text-white leading-[0.95]">
           Climate-Aware Multimodal <br className="hidden sm:block" />
           <span className="text-sun-300">Rice Yield Prediction</span>
         </h1>
