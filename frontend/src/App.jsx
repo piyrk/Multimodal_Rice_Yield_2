@@ -52,9 +52,15 @@ export default function App() {
         });
         io.unobserve(e.target);
       });
-    }, { threshold: 0.12 });
-    els.forEach((el) => { el.classList.add('reveal-init'); io.observe(el); });
-    return () => io.disconnect();
+    }, { threshold: 0.01, rootMargin: '0px 0px -8% 0px' });
+    const watch = (el) => { if (!el.classList.contains('reveal-init')) { el.classList.add('reveal-init'); io.observe(el); } };
+    els.forEach(watch);
+    const mo = new MutationObserver(() => {
+      document.querySelectorAll('#main-content section, #main-content .card, #main-content .manga-stat').forEach(watch);
+    });
+    const main = document.getElementById('main-content');
+    if (main) mo.observe(main, { childList: true, subtree: true });
+    return () => { io.disconnect(); mo.disconnect(); };
   }, [activeTab]);
 
   useEffect(() => {

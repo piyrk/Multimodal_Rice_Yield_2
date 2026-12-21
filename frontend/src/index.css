@@ -388,3 +388,21 @@ h1, h2, h3, h4 { font-family: Anton, 'Zen Kaku Gothic New', sans-serif; letter-s
   .kinetic, .kinetic-delay, .marquee-track { animation: none !important; }
   .card-hover:hover { transform:none; }
 }
+
+/* Review fix 2026-12-21 (Piyush: too bold, no scroll animation visible):
+   Anton ships ONE weight (400). Tailwind font-bold/extrabold on headings
+   made browsers synthesize faux-bold = doubled/blurry titles. Force real
+   weight, keep Anton only for large h1/h2, small titles in Zen 700. */
+h1, h2 { font-weight: 400 !important; letter-spacing: .02em; }
+h3, h4 { font-family: 'Zen Kaku Gothic New', system-ui, sans-serif !important; font-weight: 700 !important; text-transform: none; letter-spacing: 0; }
+.font-display { font-weight: 400 !important; }
+.hero-title { text-shadow: 2px 2px 0 rgb(12 10 7 / .45); }
+.card { border-width: 2px !important; box-shadow: 4px 4px 0 var(--ink-black) !important; }
+.card-hover:hover { box-shadow: 7px 8px 0 var(--ink-black) !important; }
+.btn-primary, .btn-secondary { box-shadow: 3px 3px 0 var(--ink-black) !important; font-weight: 700; }
+.manga-stat { box-shadow: 4px 4px 0 var(--ink-black); }
+/* Reveal: transition on the element itself (was only on .inview and was
+   overridden by .card's !important transition, so it snapped invisibly). */
+.reveal-init { opacity: 0; transform: translateY(30px); transition: opacity .65s ease, transform .65s cubic-bezier(.22,1,.36,1) !important; will-change: opacity, transform; }
+.reveal-init.inview { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal-init { opacity:1 !important; transform:none !important; transition:none !important; } }
