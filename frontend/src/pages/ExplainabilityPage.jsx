@@ -120,7 +120,7 @@ export default function ExplainabilityPage() {
 
       {/* Real-World Case Studies */}
       <p className="text-[11px] text-stone-500 leading-relaxed">
-        The two case studies below describe the earlier <strong>benchmark model</strong> (4 branches, incl. satellite) on its semi-synthetic panel — they illustrate how that model behaved. The deployed observational model's live estimates, with their wider calibrated intervals, are on the Predict and Dashboard pages.
+        The two case studies below describe the earlier <strong>benchmark model</strong> (4 branches, incl. satellite) on its semi-synthetic panel — they illustrate how that model behaved. The deployed observational model's live estimates, with illustrative uncertainty spreads (not independently calibrated), are on the Predict and Dashboard pages.
       </p>
       <div className="grid md:grid-cols-2 gap-5">
         <div className="card border-rose-200 p-5 space-y-2.5">

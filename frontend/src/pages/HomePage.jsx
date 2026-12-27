@@ -48,7 +48,7 @@ export default function HomePage({ onNavigate }) {
     {
       num: '04',
       title: 'Explainability + Uncertainty',
-      desc: 'Monte Carlo Dropout generates predictive intervals, and cross-modal attention weights show how the deployed model weighed each input branch (SHAP analysis for the benchmark model is on the Explainability page).',
+      desc: 'Monte Carlo Dropout estimates exploratory model spread, and cross-modal attention weights show how the deployed model weighed each input branch (SHAP analysis for the benchmark model is on the Explainability page).',
     },
   ];
 
@@ -75,7 +75,7 @@ export default function HomePage({ onNavigate }) {
         </h1>
 
         <p className="text-base sm:text-lg text-leaf-50/95 leading-relaxed max-w-2xl mx-auto">
-          Predict rice yield using weather, soil, and historical agricultural information with dynamic cross-modal attention and calibrated predictive intervals — with measured satellite vegetation data tracked alongside as season context.
+          Predict rice yield using weather, soil, and historical agricultural information with dynamic cross-modal attention and illustrative uncertainty estimates — with measured satellite vegetation data tracked alongside as season context.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
@@ -165,7 +165,7 @@ export default function HomePage({ onNavigate }) {
           <span className="eyebrow">Pipeline Flow</span>
           <h2 className="text-xl sm:text-2xl font-bold text-stone-900">How It Works</h2>
           <p className="text-xs sm:text-sm text-stone-500">
-            End-to-end processing pipeline from environmental inputs to calibrated predictions.
+            End-to-end processing pipeline from environmental inputs to model estimates.
           </p>
         </div>
 
