@@ -144,7 +144,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
       setActivePresetName(targetYear <= 2024 ? `Kharif ${targetYear} Recorded Season (Measured Inputs)` : `Kharif ${targetYear} Season Estimate`);
       setSeasonEstimateYear(targetYear);
       setProfileMetadata({
-        dataSource: `Measured-Season Inputs — Kharif ${targetYear} (NASA POWER + MODIS)`,
+        dataSource: `Mixed-provenance season inputs — Kharif ${targetYear}`,
         provenanceCategory: targetYear <= 2024 ? 'Model estimate from measured season inputs — the recorded yield for this year is published (DES APY); compare it on the Farmer Dashboard tracker' : 'Model Estimate — recorded yield for this year is not yet published (DES APY)',
         provenanceDetails: `${weather_provenance} | Lags: ${historical_provenance} | Satellite: ${satellite_provenance} | Precomputed estimate: ${precomputed_estimate_t_ha} t/ha [${precomputed_interval_low}, ${precomputed_interval_high}]`,
         isObservational: false,
@@ -188,7 +188,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
       setSeasonEstimateYear(null);
       setProfileMetadata({
         dataSource: `Recorded Panel Inputs — Kharif ${targetYear} (NASA POWER + DES APY)`,
-        provenanceCategory: 'Recorded panel row — measured inputs; the recorded yield for this year is published (DES APY)',
+        provenanceCategory: 'Mixed provenance: recorded weather and yield history, regional soil priors, benchmark satellite context',
         provenanceDetails: `${weather_provenance} | Lags: ${historical_provenance} | Satellite: ${satellite_provenance}`,
         isObservational: true,
         availableYears: [2026, 2025, 2024, 2023, 2022, 2021, 2020, 2019, 2018, 2017, 2016, 2015, 2014, 2013, 2012, 2011, 2010, 2009, 2008, 2007, 2006, 2005, 2004, 2003, 2002, 2001, 2000],
@@ -199,7 +199,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
     }
 
     const localProfile = getProfileForDistrict(distName);
-    if (localProfile) {
+    if (localProfile && targetYear == null) {
       // Cancel any in-flight backend fetch so a stale response cannot
       // overwrite the local profile after this point.
       if (activeAbortRef.current) {
@@ -249,7 +249,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
     setProfileError(null);
 
     try {
-      const profile = await getDistrictProfile(distName, cropYear, season, controller.signal);
+      const profile = await getDistrictProfile(distName, targetYear, season, controller.signal);
 
       // Discard stale out-of-order response if another selection was made
       if (seqId !== fetchSequenceRef.current) return;
@@ -606,13 +606,15 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
     }
 
     setLoading(true);
+    setResult(null);
 
     try {
-      const res = await predictYield(formData);
-      setResult(res);
+      const submitted = formData;
+      const res = await predictYield(submitted);
+      if (formDataRef.current === submitted) setResult(res);
     } catch (err) {
       console.error('Prediction request failed:', err);
-      setError(err.message || 'Unable to reach the prediction server. Please check that the backend is running.');
+      if (formDataRef.current === formData) setError(err.message || 'Unable to reach the prediction server. Please check that the backend is running.');
     } finally {
       setLoading(false);
     }
@@ -764,7 +766,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
           <div className="flex items-center justify-between border-b border-stone-100 pb-3">
             <div>
               <h2 className="text-lg font-bold text-stone-900">Prediction Inputs</h2>
-              <p className="text-xs text-stone-500">Adjust the input variables — the deployed model uses the weather, soil and historical fields (22); the satellite fields are measured season context.</p>
+              <p className="text-xs text-stone-500">Adjust the input variables — the default observational model uses weather, soil and historical fields (22); the optional benchmark also uses satellite fields.</p>
             </div>
             <button
               type="button"
@@ -1066,7 +1068,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                 <span className="text-[11px] text-stone-400 font-mono">5 variables</span>
               </div>
               <p className="text-[11px] text-stone-500 leading-relaxed">
-                Measured season context (MODIS). The deployed observational model predicts from weather, soil and historical branches and does not consume these fields — editing them will not change the prediction. They remain editable for the benchmark model's experiments.
+                Satellite context may be measured, carried forward or benchmark-derived; check provenance. The observational model ignores these fields; the optional benchmark consumes them.
               </p>
               <div className="grid sm:grid-cols-3 gap-3 text-xs">
                 <div>
@@ -1321,7 +1323,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                     {result.district_name}
                   </h2>
                   <p className="text-[11px] text-stone-500 font-mono mt-0.5">
-                    {formData.season} {formData.crop_year} &bull; Model Output
+                    {formData.season} {formData.crop_year} &bull; Model Output · {result.model_version}
                   </p>
                 </div>
                 {renderRiskBadge(result.risk_level)}
@@ -1342,8 +1344,8 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
               <div className="divide-y divide-stone-100 text-xs">
                 <div className="py-2.5 flex items-center justify-between">
                   <div>
-                    <span className="text-stone-600 font-medium block">Calibrated Predictive Interval</span>
-                    <span className="text-[10px] text-stone-400">Mean &plusmn; m&middot;&sigma; (Split-conformal, m = {result.calibrated_multiplier_m || 3.1339})</span>
+                    <span className="text-stone-600 font-medium block">Illustrative model spread</span>
+                    <span className="text-[10px] text-stone-400">Mean &plusmn; {result.interval_multiplier ?? "unknown"}&middot;&sigma; (not calibrated)</span>
                   </div>
                   <span className="font-mono font-bold text-stone-900">
                     {result.predictive_interval?.[0]} — {result.predictive_interval?.[1]} t/ha
@@ -1373,33 +1375,6 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                   </div>
                 </div>
                 <div className="py-2.5 flex items-center justify-between">
-                  <div>
-                    <span className="text-stone-600 font-medium block">Calibrated Observational Coverage</span>
-                    <span className="text-[10px] text-stone-400">Held-out DES APY 2021–2024 (n=48), P2 panel</span>
-                  </div>
-                  <span className="font-mono font-bold text-emerald-800">
-                    {result.calibrated_heldout_coverage_pct || 85.42}% (41/48)
-                  </span>
-                </div>
-                <div className="py-2.5 flex items-center justify-between">
-                  <div>
-                    <span className="text-stone-600 font-medium block">Benchmark Test Coverage</span>
-                    <span className="text-[10px] text-stone-400">Calibrated semi-synthetic (N=96)</span>
-                  </div>
-                  <span className="font-mono font-bold text-stone-700">
-                    {result.empirical_coverage_pct || 95.83}% (92/96)
-                  </span>
-                </div>
-                <div className="py-2.5 flex items-center justify-between">
-                  <div>
-                    <span className="text-stone-600 font-medium block">Uncalibrated Baseline Coverage</span>
-                    <span className="text-[10px] text-stone-400">Before conformal recalibration (P2 holdout, 2021–2024)</span>
-                  </div>
-                  <span className="font-mono font-bold text-amber-800 line-through">
-                    {result.observational_coverage_pct || 56.25}% (27/48)
-                  </span>
-                </div>
-                <div className="py-2.5 flex items-center justify-between">
                   <span className="text-stone-600 font-medium">MC Dropout Uncertainty (&plusmn;&sigma;)</span>
                   <span className="font-mono font-bold text-stone-900">
                     &plusmn;{result.epistemic_uncertainty_std} t/ha
@@ -1409,10 +1384,10 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
               <div className="text-[11px] text-emerald-900 bg-emerald-50/70 p-3 rounded-lg border border-emerald-200/70 leading-relaxed space-y-1">
                 <div className="font-semibold text-emerald-800 flex items-center gap-1.5">
                   <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5 text-emerald-700 shrink-0" />
-                  <span>Conformal Uncertainty Recalibration Active</span>
+                  <span>Uncertainty limitations</span>
                 </div>
                 <p>
-                  Intervals recalibrated on the P2 observational panel (normalized split-conformal, target 90%): multiplier m = {result.calibrated_multiplier_m || 3.1339} from calibration &le;2020 (n=379); held-out coverage {result.calibrated_heldout_coverage_pct || 85.42}% on 2021–2024 (n=48).
+                  {result.calibration_method}. Coverage has not been validated for this exact model and inference protocol. Do not use this spread as a guaranteed forecast range.
                 </p>
               </div>
 
@@ -1421,7 +1396,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                 <div>
                   <h3 className="text-sm font-bold text-stone-900">Why this prediction?</h3>
                   <p className="text-[11px] text-stone-500">
-                    How the deployed model weighs its inputs — the attention weights below. Per-feature SHAP attributions were computed for the earlier benchmark model and are reported on the Explainability page.
+                    Attention weights describe internal model weighting, not causal effects or SHAP values. Historical benchmark explanations are separate.
                   </p>
                 </div>
 
@@ -1453,7 +1428,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
 
                   {!result.top_positive_factors?.length && !result.top_negative_factors?.length && (
                     <p className="text-[11px] text-stone-500 bg-stone-50 border border-stone-200 rounded-lg p-2.5">
-                      The deployed observational model (22 features, 3 branches) does not emit per-feature SHAP values, so no factor list is shown here — its explanation is the attention weighting below. SHAP attributions for the earlier 4-branch benchmark model are on the Explainability page.
+                      This active model does not emit verified per-feature attributions. Attention weights are shown below.
                     </p>
                   )}
                 </div>
@@ -1662,7 +1637,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                 <span>4. Epistemic Uncertainty via MC Dropout</span>
               </h4>
               <p className="text-stone-600 leading-relaxed">
-                Executes 40 stochastic forward inference passes at test time to compute predictive intervals, widened by the split-conformal multiplier m = 3.1339 (calibrated on the P2 observational panel, &le;2020): <strong>85.42% held-out coverage</strong> on 2021–2024 DES APY records.
+                Executes 40 stochastic forward inference passes at test time. The displayed spread is exploratory; historical coverage estimates are not valid independent calibration of the active checkpoint.
               </p>
             </div>
 

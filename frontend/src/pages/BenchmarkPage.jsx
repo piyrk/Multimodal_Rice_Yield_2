@@ -180,7 +180,7 @@ export default function BenchmarkPage() {
           </table>
         </div>
         <p className="text-[11px] text-stone-600 italic leading-relaxed">
-          Holdouts are reported separately, never averaged: each uses a different training window, and the two
+          Legacy coverage values are exploratory: calibration included fitted rows, so they must not be interpreted as validated coverage. Holdouts are reported separately, never averaged: each uses a different training window, and the two
           later windows cover the 12 extended districts. Recorded district yields end at 2024 — the newest
           published compilations end at agricultural year 2024-25 — so 2025–2026 appear in the Predict studio
           only as clearly labelled model estimates built from observed NASA POWER weather.

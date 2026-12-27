@@ -1,0 +1,37 @@
+name: Reliability checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        backend: [observational, benchmark]
+    env:
+      CLIMATERICE_MODEL_BACKEND: ${{ matrix.backend }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install -r backend/requirements.txt pytest==8.3.5 httpx==0.28.1
+      - run: python -m pytest -q tests/test_api.py tests/test_models.py tests/test_preprocessing.py tests/test_features.py tests/test_frontend_integration.py tests/test_reliability.py
+      - run: python scripts/evaluate_reliability.py --out /tmp/reliability.json
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend

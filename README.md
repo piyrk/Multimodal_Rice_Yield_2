@@ -5,7 +5,7 @@
 [![FastAPI](https://img.shields.io/badge/Backend-FastAPI_0.143-009688.svg)](https://fastapi.tiangolo.com/)
 [![React Vite](https://img.shields.io/badge/Frontend-React_18_%2B_Vite-61DAFB.svg)](https://vitejs.dev/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Tests: Passed](https://img.shields.io/badge/Tests-39%20Passed-brightgreen.svg)]()
+[![Reliability CI](https://github.com/piyrk/Multimodal_Rice_Yield_2/actions/workflows/ci.yml/badge.svg)](https://github.com/piyrk/Multimodal_Rice_Yield_2/actions/workflows/ci.yml)
 [![Audit: Verified](https://img.shields.io/badge/Research_Audit-YELLOW_Verified-yellow.svg)](docs/research_integrity_audit.md)
 [![Observational: 427 Records](https://img.shields.io/badge/Observational_Data-427_Records-emerald.svg)](docs/observational_dataset_report.md)
 
@@ -17,6 +17,22 @@
 > **Regional Scope:** Origin in Andhra Pradesh (Krishna / Vijayawada agro-ecological zone) with pan-India benchmark generalization across 24 representative districts  
 > **Integrity & Lineage:** [Research Integrity Audit](docs/research_integrity_audit.md) | [Data Lineage Audit](docs/data_audit.md) | [Observational Dataset Report](docs/observational_dataset_report.md) | [Observational Experiments](docs/observational_experiments.md)  
 
+## Reliability update — read before interpreting results
+
+The committed historical experiments are retained, not silently rewritten.
+The 303-row observational CSV (2000–2014, 36 test rows) underlies the
+reported MAE 0.3366 / R² 0.6803. The 427-row P2 panel and H3 checkpoint
+are a distinct later experiment; its reported MAE 0.3454 / R² 0.5666
+(48 test rows) is not a reproduction of the earlier result.
+The 504-row semi-synthetic benchmark is a separate controlled study.
+
+The API defaults to the observational checkpoint; the benchmark is opt-in
+with `CLIMATERICE_MODEL_BACKEND=benchmark`. Failed model loads now return
+503, never heuristic results. Legacy conformal coverage figures included
+fitted rows and do not validate the active model; the UI now displays
+uncalibrated MC-dropout spread instead. See [reliability review](docs/reliability_review.md)
+and the new independently partitioned [baseline evaluation](experiments/reliability_results/evaluation.json).
+
 ---
 
 ## 1. Executive Summary & Problem Formulation
@@ -26,7 +42,7 @@ Rice (*Oryza sativa*) is the dietary cornerstone for over 50% of the global popu
 Conventional agricultural forecasting approaches predominantly rely either on single-source meteorological weather stations or isolated satellite vegetation indices (e.g. NDVI alone). These single-modality models fail to capture non-linear, cross-domain dependencies between atmospheric water supply, surface canopy reflectance, root-zone soil water retention, and historical agronomic momentum.
 
 **ClimateRice-AI** investigates this challenge through a rigorous dual-track empirical strategy:
-1. **Authentic Observational Evaluation Track ($N = 427$ records, 2000–2024; original panel $N = 303$, 2000–2014):** Ground-truth district crop yields from the Directorate of Economics and Statistics (DES), Ministry of Agriculture & Farmers Welfare, Government of India, paired with NASA POWER agro-meteorology and MODIS MOD13Q1 remote sensing.
+1. **Authentic Observational Evaluation Track ($N = 427$ records, 2000–2024; original panel $N = 303$, 2000–2014):** Ground-truth district crop yields from the Directorate of Economics and Statistics (DES), Ministry of Agriculture & Farmers Welfare, Government of India, paired with NASA POWER agro-meteorology and regional soil priors. MODIS season context is displayed separately and is not consumed by the observational checkpoint.
 2. **Calibrated Semi-Synthetic Modality Benchmark Track ($N = 504$ panel observations, 24 districts $\times$ 21 crop years):** Grounded in authentic administrative centroids and baseline yields, coupled to peer-reviewed biophysical equations (Peng et al. 2004, Lobell et al. 2015) for systematic 7-phase ablation testing.
 
 ---
@@ -42,7 +58,7 @@ Conventional agricultural forecasting approaches predominantly rely either on si
 
 ### 2.3 Experimental Findings
 
-#### 1. Lead Story: Authentic Observational Results ($N = 427$ Ground-Truth Records, 2000–2024)
+#### 1. Historical observational results ($N = 303$, 2000–2014; 36 test samples)
 On real-world observational data reflecting authentic agricultural noise:
 * **`ClimateRice-FusionNet` (Multimodal):** $R^2 = 0.6803$, $\text{MAE} = 0.3366\text{ t/ha}$, $\text{RMSE} = 0.4711\text{ t/ha}$.
 * **Ridge Regression (Linear Baseline):** $R^2 = 0.6720$, $\text{MAE} = 0.3502\text{ t/ha}$, $\text{RMSE} = 0.4771\text{ t/ha}$.

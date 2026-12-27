@@ -29,9 +29,27 @@ export async function checkHealth() {
   }
 }
 
+async function fetchBounded(url, options = {}, timeout = 25000) {
+  const controller = new AbortController();
+  const external = options.signal;
+  const abort = () => controller.abort();
+  if (external?.aborted) abort();
+  external?.addEventListener('abort', abort, { once: true });
+  const timer = setTimeout(abort, timeout);
+  try {
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    // Consume the response within the deadline, not just its headers.
+    const body = await response.text();
+    return new Response(body, { status: response.status, headers: response.headers });
+  } finally {
+    clearTimeout(timer);
+    external?.removeEventListener('abort', abort);
+  }
+}
+
 export async function getLocations() {
   try {
-    const res = await fetch(`${BASE_URL}/locations`);
+    const res = await fetchBounded(`${BASE_URL}/locations`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
@@ -55,7 +73,7 @@ export async function getDistrictProfile(districtName, cropYear = null, season =
   if (season) params.append('season', season);
   const qs = params.toString() ? `?${params.toString()}` : '';
 
-  const res = await fetch(`${BASE_URL}/profile/${encodeURIComponent(districtName)}${qs}`, { signal });
+  const res = await fetchBounded(`${BASE_URL}/profile/${encodeURIComponent(districtName)}${qs}`, { signal });
   if (!res.ok) {
     const errorData = await res.json().catch(() => null);
     const message = errorData?.detail || `No verified profile available for district '${districtName}' (${res.status})`;
@@ -68,7 +86,7 @@ export async function getDistrictProfile(districtName, cropYear = null, season =
 
 export async function getBenchmarkData() {
   try {
-    const res = await fetch(`${BASE_URL}/benchmark`);
+    const res = await fetchBounded(`${BASE_URL}/benchmark`);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {

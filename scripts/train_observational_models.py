@@ -17,6 +17,8 @@ Strict Evaluation Standards:
 import sys
 import os
 import json
+import argparse
+import random
 import logging
 from typing import Dict, Any, List, Tuple
 import numpy as np
@@ -120,8 +122,14 @@ class ObservationalFusionNet(nn.Module):
 
 def train_and_evaluate_observational_models(
     csv_path: str = "data/observational/observational_kharif_rice.csv",
-    out_dir: str = "experiments/observational_results",
+    out_dir: str = "experiments/observational_reproduction",
+    seed: int = 42,
 ):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
     os.makedirs(out_dir, exist_ok=True)
     
     logger.info("Loading observational dataset from %s", csv_path)
@@ -167,7 +175,7 @@ def train_and_evaluate_observational_models(
     }
 
     # MODEL 2: Linear Regression (Ridge)
-    ridge = Ridge(alpha=10.0, random_state=42)
+    ridge = Ridge(alpha=10.0, random_state=seed)
     ridge.fit(X_train_flat, y_train)
     y_pred_ridge = ridge.predict(X_test_flat)
     results["Linear_Regression_Ridge"] = {
@@ -178,7 +186,7 @@ def train_and_evaluate_observational_models(
     }
 
     # MODEL 3: Random Forest
-    rf = RandomForestRegressor(n_estimators=100, max_depth=6, random_state=42)
+    rf = RandomForestRegressor(n_estimators=100, max_depth=6, random_state=seed)
     rf.fit(X_train_flat, y_train)
     y_pred_rf = rf.predict(X_test_flat)
     results["Random_Forest"] = {
@@ -195,7 +203,7 @@ def train_and_evaluate_observational_models(
         max_depth=4,
         subsample=0.85,
         colsample_bytree=0.85,
-        random_state=42,
+        random_state=seed,
     )
     model_xgb.fit(X_train_flat, y_train, eval_set=[(X_val_flat, y_val)], verbose=False)
     y_pred_xgb = model_xgb.predict(X_test_flat)
@@ -282,6 +290,7 @@ def train_and_evaluate_observational_models(
     # Save trained observational models
     joblib.dump(model_xgb, os.path.join(out_dir, "observational_xgboost.joblib"))
     joblib.dump(scaler, os.path.join(out_dir, "observational_scaler.joblib"))
+    joblib.dump(branch_scalers, os.path.join(out_dir, "observational_branch_scalers.joblib"))
     torch.save(net.state_dict(), os.path.join(out_dir, "observational_fusion_net.pt"))
 
     logger.info("==================================================")
@@ -296,4 +305,9 @@ def train_and_evaluate_observational_models(
 
 
 if __name__ == "__main__":
-    train_and_evaluate_observational_models()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--csv", default="data/observational/observational_kharif_rice.csv")
+    parser.add_argument("--out", default="experiments/observational_reproduction")
+    parser.add_argument("--seed", type=int, default=42)
+    args = parser.parse_args()
+    train_and_evaluate_observational_models(args.csv, args.out, args.seed)

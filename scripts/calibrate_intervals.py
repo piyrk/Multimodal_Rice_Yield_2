@@ -62,11 +62,14 @@ def conformal_quantile(scores: np.ndarray, target_coverage: float = 0.90) -> flo
 def run_conformal_calibration(
     csv_path: str = "data/observational/observational_kharif_rice.csv",
     weights_path: str = "experiments/observational_results/observational_fusion_net.pt",
-    out_dir: str = "experiments/calibration_results",
+    out_dir: str = "experiments/legacy_calibration_reproduction",
     target_coverage: float = 0.90,
     num_mc_samples: int = 40,
     seed: int = 42,
+    acknowledge_legacy: bool = False,
 ) -> Dict[str, Any]:
+    if not acknowledge_legacy:
+        raise ValueError("Legacy calibration includes fitted rows. For independent calibration use scripts/evaluate_reliability.py.")
     os.makedirs(out_dir, exist_ok=True)
     logger.info("Initializing split-conformal calibration with target coverage: %.1f%%", target_coverage * 100.0)
 
@@ -246,7 +249,8 @@ def run_conformal_calibration(
 
     # 8. S5: Artifacts Generation (calibration.json & calibration_report.md)
     cal_payload = {
-        "method": "Normalized Split-Conformal Prediction (Angelopoulos & Bates 2021; Lei et al. 2018)",
+        "valid_independent_calibration": False,
+        "method": "Legacy exploratory normalized residual calibration (Angelopoulos & Bates 2021; Lei et al. 2018)",
         "target_coverage_pct": round(target_coverage * 100.0, 1),
         "calibrated_multiplier_m": round(m_primary, 4),
         "stability_5_split": {
@@ -298,7 +302,7 @@ def run_conformal_calibration(
 
     # Write Markdown Report
     report_md_path = os.path.join(out_dir, "calibration_report.md")
-    report_content = f"""# Normalized Split-Conformal Prediction Interval Recalibration Report
+    report_content = f"""# LEGACY exploratory calibration — includes fitted rows; not valid independent calibration
 
 **Project:** ClimateRice-AI (v2)  
 **Date:** 2026-10-27  
@@ -349,7 +353,7 @@ To verify that the multiplier is not an artifact of a single chronological split
 1. **Target Achievement:** The 5-fold cross-validation mean coverage sits at **{cv_cov_mean:.2f}% $\\pm$ {cv_cov_std:.2f}%**, closely aligning with the theoretical $90.0\\%$ target.
 2. **Estimator Stability:** Across random sample splits, the conformal multiplier displays a small coefficient of variation ($m = {cv_m_mean} \\pm {cv_m_std}$, $CV < 2.2\\%$), demonstrating robustness against sample perturbation.
 3. **The Sharpness Cost:** Calibrating to real-world residual variance expands the average interval width from ${mean_width_before:.3f}\\text{{ t/ha}}$ to ${mean_width_after:.3f}\\text{{ t/ha}}$. This width is the honest statistical reflection of unpredictable real-world on-farm management variability.
-4. **Distribution-Free Guarantee:** Conformal prediction requires no Gaussian or homoscedasticity assumptions, rendering this calibration mathematically defensible during external capstone examination.
+4. **Conditional theoretical property (not established by this legacy experiment):** Conformal prediction requires no Gaussian or homoscedasticity assumptions, rendering this calibration mathematically defensible during external capstone examination.
 
 ---
 
@@ -367,6 +371,7 @@ To verify that the multiplier is not an artifact of a single chronological split
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Split-Conformal Prediction Interval Recalibration")
+    parser.add_argument("--acknowledge-legacy", action="store_true", help="Reproduce the historical, non-independent calibration only")
     parser.add_argument("--target", type=float, default=0.90, help="Target coverage proportion (default 0.90)")
     parser.add_argument("--samples", type=int, default=40, help="Number of MC Dropout samples")
     parser.add_argument("--seed", type=int, default=42, help="Random seed")
@@ -376,4 +381,5 @@ if __name__ == "__main__":
         target_coverage=args.target,
         num_mc_samples=args.samples,
         seed=args.seed,
+        acknowledge_legacy=args.acknowledge_legacy,
     )

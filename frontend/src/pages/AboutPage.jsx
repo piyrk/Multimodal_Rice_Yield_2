@@ -105,7 +105,7 @@ export default function AboutPage({ onNavigate }) {
                 Yield (t/ha)
               </div>
               <div className="bg-white border border-stone-300 p-2 rounded-lg text-center text-[11px] text-stone-600 font-sans">
-                Predictive Interval (μ ± m·σ, m = 3.1339)
+                Illustrative MC-dropout spread (not calibrated)
               </div>
               <div className="bg-white border border-stone-300 p-2 rounded-lg text-center text-[11px] text-stone-600 font-sans">
                 Attention Weights (α)
