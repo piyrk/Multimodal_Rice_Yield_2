@@ -11,10 +11,17 @@ services:
     environment:
       - PYTHONUNBUFFERED=1
       - PORT=8000
+      - CLIMATERICE_MODEL_BACKEND=${CLIMATERICE_MODEL_BACKEND:-observational}
     volumes:
       - ./models:/app/models
       - ./data:/app/data
       - ./experiments:/app/experiments
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8000/api/v1/ready"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
     restart: unless-stopped
 
   frontend:

@@ -2,7 +2,7 @@
 
 from typing import Dict, Any, List, Optional
 from enum import Enum
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict, model_validator
 
 
 class CropSeasonEnum(str, Enum):
@@ -13,9 +13,11 @@ class CropSeasonEnum(str, Enum):
 
 class PredictionRequest(BaseModel):
     """Input payload containing district metadata and multimodal environmental features."""
+    model_config = ConfigDict(allow_inf_nan=False)
+
     district_name: str = Field(default="Burdwan", max_length=100, description="District name")
     state_name: Optional[str] = Field(default="West Bengal", max_length=100, description="State name")
-    crop_year: Optional[int] = Field(default=2021, description="Crop year")
+    crop_year: Optional[int] = Field(default=2021, ge=1900, le=2100, description="Crop year")
     season: CropSeasonEnum = Field(
         default=CropSeasonEnum.KHARIF,
         description="Agricultural crop season: 'Kharif' (monsoon) or 'Rabi' (winter/spring)"
@@ -63,6 +65,16 @@ class PredictionRequest(BaseModel):
     # Optional: when omitted, the backend resolves it from the district profile.
     irrigation_ratio: Optional[float] = Field(default=None, ge=0.0, le=1.0, description="Irrigation ratio (observational model historical branch)")
 
+    @model_validator(mode="after")
+    def validate_physical_consistency(self):
+        if not self.temp_min_deg_c <= self.temp_mean_deg_c <= self.temp_max_deg_c:
+            raise ValueError("Temperatures must satisfy minimum <= mean <= maximum")
+        if self.ndvi_mean > self.ndvi_peak:
+            raise ValueError("Mean NDVI cannot exceed peak NDVI")
+        if self.soil_clay_pct + self.soil_sand_pct > 100.01:
+            raise ValueError("Clay and sand percentages cannot sum above 100")
+        return self
+
 
 class FactorAttribution(BaseModel):
     feature: str
@@ -76,30 +88,17 @@ class PredictionResponse(BaseModel):
     district_name: str
     predicted_yield_tonnes_per_hectare: float
     epistemic_uncertainty_std: float
-    predictive_interval: List[float] = Field(
-        ...,
-        description="Observationally calibrated predictive interval: mean ± m * std (target 90% split-conformal coverage)",
-    )
-    calibrated_multiplier_m: Optional[float] = Field(
-        default=2.4858,
-        description="Split-conformal multiplier m calibrated on authentic observational data",
-    )
-    calibration_method: Optional[str] = Field(
-        default="Normalized Split-Conformal (target 90%)",
-        description="Method used to calibrate predictive intervals",
-    )
-    calibrated_heldout_coverage_pct: Optional[float] = Field(
-        default=83.33,
-        description="Empirical held-out test coverage after split-conformal recalibration (30/36 cases; 5-split mean 90.56%)",
-    )
-    empirical_coverage_pct: float = Field(
-        default=95.83,
-        description="Empirical test set coverage rate of the uncalibrated interval on the benchmark (N=96, 2017-2020)",
-    )
-    observational_coverage_pct: Optional[float] = Field(
-        default=44.44,
-        description="Uncalibrated baseline coverage rate on raw observational DES APY test data with m=1.05 (16/36 observations)",
-    )
+    predictive_interval: List[float] = Field(..., description="Illustrative model spread; not a validated prediction interval")
+    interval_multiplier: float
+    interval_calibrated: bool = False
+    calibrated_multiplier_m: Optional[float] = None
+    calibration_method: str
+    calibrated_heldout_coverage_pct: Optional[float] = None
+    empirical_coverage_pct: Optional[float] = None
+    observational_coverage_pct: Optional[float] = None
+    model_backend: str
+    explanation_method: str
+    input_provenance: str
     risk_level: str
     modality_attention_weights: Dict[str, float]
     top_positive_factors: List[FactorAttribution]
@@ -113,6 +112,8 @@ class HealthResponse(BaseModel):
     device: str
     torch_available: bool
     models_loaded: bool
+    model_backend: str
+    model_version: str
 
 
 class DistrictProfileResponse(BaseModel):

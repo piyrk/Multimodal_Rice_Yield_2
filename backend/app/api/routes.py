@@ -4,6 +4,10 @@ from typing import Dict, Any, List
 import logging
 from fastapi import APIRouter, HTTPException, Depends
 import torch
+import threading
+
+# Bound concurrent compute requests; upstream gateway controls per-client quotas.
+_INFERENCE_SLOTS = threading.BoundedSemaphore(4)
 
 from backend.app.schemas.prediction import (
     PredictionRequest,
@@ -27,12 +31,21 @@ def health_check(service: ModelService = Depends(get_model_service)):
     """Liveness probe reporting GPU availability, device type, and model status."""
     device_name = torch.cuda.get_device_name(0) if torch.cuda.is_available() else "CPU"
     return HealthResponse(
-        status="healthy",
+        status="healthy" if service.ready else "unavailable",
         version="1.0.0",
         device=device_name,
         torch_available=True,
-        models_loaded=service.fusion_model is not None,
+        models_loaded=service.ready,
+        model_backend=service.model_backend,
+        model_version=service.version,
     )
+
+
+@router.get("/ready", tags=["System"])
+def readiness(service: ModelService = Depends(get_model_service)):
+    if not service.ready:
+        raise HTTPException(status_code=503, detail="Selected model not loaded")
+    return {"status": "ready", "model_backend": service.model_backend, "model_version": service.version}
 
 
 @router.post("/predict", response_model=PredictionResponse, tags=["Inference"])
@@ -40,6 +53,8 @@ def predict_yield(
     request: PredictionRequest, service: ModelService = Depends(get_model_service)
 ):
     """Predicts rice yield in tonnes/ha with epistemic uncertainty and dynamic attention."""
+    if not _INFERENCE_SLOTS.acquire(blocking=False):
+        raise HTTPException(status_code=429, detail="Prediction service busy", headers={"Retry-After": "5"})
     try:
         return service.predict(request)
     except HTTPException:
@@ -51,6 +66,8 @@ def predict_yield(
             status_code=500,
             detail="Prediction failed on the server — please try again.",
         )
+    finally:
+        _INFERENCE_SLOTS.release()
 
 
 @router.post("/predict/explain", tags=["Explainability"])
@@ -58,6 +75,8 @@ def explain_prediction(
     request: PredictionRequest, service: ModelService = Depends(get_model_service)
 ):
     """Computes detailed SHAP game-theoretic factor attributions for a given scenario."""
+    if not _INFERENCE_SLOTS.acquire(blocking=False):
+        raise HTTPException(status_code=429, detail="Prediction service busy", headers={"Retry-After": "5"})
     try:
         res = service.predict(request)
         return {
@@ -69,17 +88,25 @@ def explain_prediction(
             "modality_attention_weights": res.modality_attention_weights,
             "top_positive_factors": res.top_positive_factors,
             "top_negative_factors": res.top_negative_factors,
+            "model_backend": res.model_backend,
+            "model_version": res.model_version,
+            "interval_calibrated": res.interval_calibrated,
+            "explanation_method": res.explanation_method,
             "interpretability_notice": (
-                "Attributions represent local marginal deviations relative to the baseline training distribution. "
+                "Attention weights are internal model weights, not feature attributions. "
                 "These quantify associative model influence, not deterministic physical causation."
             ),
         }
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error("Explain prediction failed: %s", e)
         raise HTTPException(
             status_code=500,
             detail="Explanation failed on the server — please try again.",
         )
+    finally:
+        _INFERENCE_SLOTS.release()
 
 
 @router.get("/locations", tags=["Spatial"])

@@ -100,7 +100,7 @@ export default function HomePage({ onNavigate }) {
           {[
             ['25', 'districts served', ''],
             ['427', 'recorded panel records', ''],
-            ['85.42', 'calibrated coverage', '%'],
+            ['22', 'observational model features', ''],
             ['2024', 'recorded data through', ''],
           ].map(([num, label, suffix], i) => (
             <div key={label} className={`px-2 sm:px-5 ${i > 0 ? 'sm:border-l sm:border-white/30' : ''}`}>
@@ -117,8 +117,8 @@ export default function HomePage({ onNavigate }) {
         <div className="marquee-track">
           {[0, 1].map((half) => (
             <span key={half} className="flex gap-10 pr-10">
-              <span>25 Districts</span><span>Kharif 2026 Live</span><span>Calibrated Intervals</span>
-              <span>Weather · Soil · History</span><span>NASA POWER Season Tracking</span><span>85.42% Coverage</span>
+              <span>25 Districts</span><span>Kharif 2026 Live</span><span>Model Uncertainty</span>
+              <span>Weather · Soil · History</span><span>NASA POWER Season Tracking</span><span>Research estimates</span>
             </span>
           ))}
         </div>

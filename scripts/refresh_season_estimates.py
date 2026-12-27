@@ -145,7 +145,10 @@ def predict(payload, tries=8):
             req = urllib.request.Request(API, data=body,
                                          headers={"Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=90) as r:
-                return json.load(r)
+                result = json.load(r)
+                if result.get("model_backend") != "observational" or not result.get("model_version"):
+                    raise ValueError("Refusing refresh without verified observational model identity")
+                return result
         except Exception as e:
             print(f"  predict retry {i+1}: {e}", flush=True)
             try:
@@ -423,6 +426,8 @@ def main():
                 row["precomputed_estimate_t_ha"] = res["predicted_yield_tonnes_per_hectare"]
                 row["precomputed_interval_low"] = res["predictive_interval"][0]
                 row["precomputed_interval_high"] = res["predictive_interval"][1]
+                row["precomputed_model_version"] = res["model_version"]
+                row["precomputed_interval_calibrated"] = res.get("interval_calibrated", False)
                 npred += 1
             else:
                 pending.append((dist, year, payload))
@@ -439,6 +444,8 @@ def main():
             row["precomputed_estimate_t_ha"] = res["predicted_yield_tonnes_per_hectare"]
             row["precomputed_interval_low"] = res["predictive_interval"][0]
             row["precomputed_interval_high"] = res["predictive_interval"][1]
+            row["precomputed_model_version"] = res["model_version"]
+            row["precomputed_interval_calibrated"] = res.get("interval_calibrated", False)
             npred += 1
             pending.remove((dist, year, payload))
     assert npred == 50 and not pending, f"only {npred}/50 predictions, pending: {pending}"

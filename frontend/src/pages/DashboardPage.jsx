@@ -282,7 +282,7 @@ export default function DashboardPage() {
             {row.precomputed_estimate_t_ha} <span className="text-base font-bold text-stone-500">tonnes / hectare</span>
           </p>
           <p className="text-xs text-stone-600">
-            Likely range: <strong>{row.precomputed_interval_low} – {row.precomputed_interval_high} t/ha</strong> (calibrated interval).
+            Stored model spread: <strong>{row.precomputed_interval_low} – {row.precomputed_interval_high} t/ha</strong> (historical estimate; coverage not independently validated).
             District baseline: {Number(row.historical_yield_3yr_mean).toFixed(2)} t/ha (3-year mean of prior seasons).
           </p>
           <div aria-hidden="true" className="pt-1 pb-1">

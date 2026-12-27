@@ -1,0 +1,753 @@
+{
+  "dataset": "data/observational/observational_kharif_rice.csv",
+  "sha256": "297dd19dd1bb3c572d67ba0ccaf9c9c3d171e92501538a07fded0de6f1e52ce4",
+  "n": 303,
+  "target_unit": "t/ha",
+  "primary": {
+    "partitions": {
+      "train": {
+        "n": 188,
+        "years": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008
+        ]
+      },
+      "validation": {
+        "n": 40,
+        "years": [
+          2009,
+          2010
+        ]
+      },
+      "calibration": {
+        "n": 39,
+        "years": [
+          2011,
+          2012
+        ]
+      },
+      "test": {
+        "n": 36,
+        "years": [
+          2013,
+          2014
+        ]
+      }
+    },
+    "previous_year_yield": {
+      "n": 36,
+      "mae": 0.34543055555555546,
+      "rmse": 0.5631725729689296,
+      "r2": 0.5430656783771939
+    },
+    "training_mean": {
+      "n": 36,
+      "mae": 0.6222138888888887,
+      "rmse": 0.9079319284323505,
+      "r2": -0.18761962564953794
+    },
+    "ridge_ablations": {
+      "weather": {
+        "alpha": 0.1,
+        "n": 36,
+        "mae": 0.5398918594997238,
+        "rmse": 0.7065721733408482,
+        "r2": 0.2807434132528962
+      },
+      "soil": {
+        "alpha": 0.1,
+        "n": 36,
+        "mae": 0.6311985294684933,
+        "rmse": 0.7531671270607024,
+        "r2": 0.18275268765854757
+      },
+      "historical": {
+        "alpha": 1.0,
+        "n": 36,
+        "mae": 0.34868782925526265,
+        "rmse": 0.490877888789605,
+        "r2": 0.6528495533778682
+      },
+      "all": {
+        "alpha": 30.0,
+        "n": 36,
+        "mae": 0.38910382494402473,
+        "rmse": 0.5064240202733953,
+        "r2": 0.6305128140983007
+      }
+    },
+    "ridge_interval": {
+      "target": 0.9,
+      "half_width": 1.0099778519122635,
+      "coverage": 0.9444444444444444,
+      "n_covered": 34,
+      "n": 36,
+      "method": "split conformal absolute residual; temporal shift can invalidate nominal coverage"
+    },
+    "leave_district_out_future": [
+      {
+        "district": "East Godavari",
+        "state": "Andhra Pradesh",
+        "n": 2,
+        "mae": 0.8087563700645767,
+        "rmse": 0.8399846029100209,
+        "r2": -1.0617258620086365
+      },
+      {
+        "district": "West Godavari",
+        "state": "Andhra Pradesh",
+        "n": 2,
+        "mae": 0.7183486285179466,
+        "rmse": 0.7445760564589885,
+        "r2": -1.2220158250423347
+      },
+      {
+        "district": "Kamrup",
+        "state": "Assam",
+        "n": 2,
+        "mae": 0.4470290520007596,
+        "rmse": 0.4477122006476213,
+        "r2": -206.90965131688344
+      },
+      {
+        "district": "Nagaon",
+        "state": "Assam",
+        "n": 2,
+        "mae": 0.38536525498689156,
+        "rmse": 0.43282996307781946,
+        "r2": -9.97528501259763
+      },
+      {
+        "district": "Nalanda",
+        "state": "Bihar",
+        "n": 2,
+        "mae": 0.15943827637789743,
+        "rmse": 0.2074790742383952,
+        "r2": -0.7825699215550983
+      },
+      {
+        "district": "Bilaspur",
+        "state": "Chhattisgarh",
+        "n": 2,
+        "mae": 0.3406371242233641,
+        "rmse": 0.3418077972513519,
+        "r2": -135.55644124400183
+      },
+      {
+        "district": "Durg",
+        "state": "Chhattisgarh",
+        "n": 2,
+        "mae": 0.17819476088094754,
+        "rmse": 0.1783010915721287,
+        "r2": -16.07443744614107
+      },
+      {
+        "district": "Raipur",
+        "state": "Chhattisgarh",
+        "n": 2,
+        "mae": 0.2563674963278868,
+        "rmse": 0.34576475205920054,
+        "r2": -3.469514389268018
+      },
+      {
+        "district": "Amritsar",
+        "state": "Punjab",
+        "n": 2,
+        "mae": 0.32005220025123826,
+        "rmse": 0.3260587709743099,
+        "r2": -82.18397741055527
+      },
+      {
+        "district": "Ludhiana",
+        "state": "Punjab",
+        "n": 2,
+        "mae": 0.8279964958306423,
+        "rmse": 0.8301851037119873,
+        "r2": -561.6182093267571
+      },
+      {
+        "district": "Thanjavur",
+        "state": "Tamil Nadu",
+        "n": 1,
+        "mae": 1.5062106688124173,
+        "rmse": 1.5062106688124173,
+        "r2": null
+      },
+      {
+        "district": "Tiruchirappalli",
+        "state": "Tamil Nadu",
+        "n": 1,
+        "mae": 1.2880199593924324,
+        "rmse": 1.2880199593924324,
+        "r2": null
+      },
+      {
+        "district": "Nalgonda",
+        "state": "Telangana",
+        "n": 2,
+        "mae": 0.2743276591412185,
+        "rmse": 0.3445837154801215,
+        "r2": -6.247188536015961
+      },
+      {
+        "district": "Bareilly",
+        "state": "Uttar Pradesh",
+        "n": 2,
+        "mae": 0.2265539814040125,
+        "rmse": 0.22940320937560812,
+        "r2": -4.770218192684323
+      },
+      {
+        "district": "Gorakhpur",
+        "state": "Uttar Pradesh",
+        "n": 2,
+        "mae": 0.10968342444721424,
+        "rmse": 0.12191193860612348,
+        "r2": -0.5960182313300453
+      },
+      {
+        "district": "Varanasi",
+        "state": "Uttar Pradesh",
+        "n": 2,
+        "mae": 0.23127352538093615,
+        "rmse": 0.2504026049813353,
+        "r2": -7.577198396968431
+      },
+      {
+        "district": "Birbhum",
+        "state": "West Bengal",
+        "n": 2,
+        "mae": 0.5136055059232354,
+        "rmse": 0.5144918429148903,
+        "r2": -599.2309669522957
+      },
+      {
+        "district": "Burdwan",
+        "state": "West Bengal",
+        "n": 2,
+        "mae": 0.2921395286016635,
+        "rmse": 0.3043353840732954,
+        "r2": -54.503551968071385
+      },
+      {
+        "district": "Midnapore",
+        "state": "West Bengal",
+        "n": 2,
+        "mae": 0.4695334234715831,
+        "rmse": 0.5095031938472335,
+        "r2": -1.6830786911378168
+      }
+    ]
+  },
+  "earlier_rolling_windows": [
+    {
+      "partitions": {
+        "train": {
+          "n": 108,
+          "years": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004
+          ]
+        },
+        "validation": {
+          "n": 40,
+          "years": [
+            2005,
+            2006
+          ]
+        },
+        "calibration": {
+          "n": 40,
+          "years": [
+            2007,
+            2008
+          ]
+        },
+        "test": {
+          "n": 40,
+          "years": [
+            2009,
+            2010
+          ]
+        }
+      },
+      "previous_year_yield": {
+        "n": 40,
+        "mae": 0.311225,
+        "rmse": 0.41342608892037763,
+        "r2": 0.796575832902723
+      },
+      "training_mean": {
+        "n": 40,
+        "mae": 0.748155462962963,
+        "rmse": 0.9280313924650118,
+        "r2": -0.02501948988436431
+      },
+      "ridge_ablations": {
+        "weather": {
+          "alpha": 0.1,
+          "n": 40,
+          "mae": 0.6282467443739589,
+          "rmse": 0.7720874036131408,
+          "r2": 0.29052070987955225
+        },
+        "soil": {
+          "alpha": 0.1,
+          "n": 40,
+          "mae": 0.45050089348414735,
+          "rmse": 0.5819703698647849,
+          "r2": 0.5969039558880433
+        },
+        "historical": {
+          "alpha": 10.0,
+          "n": 40,
+          "mae": 0.34671002751545876,
+          "rmse": 0.43882738210656275,
+          "r2": 0.7708107588825919
+        },
+        "all": {
+          "alpha": 10.0,
+          "n": 40,
+          "mae": 0.398932086681967,
+          "rmse": 0.5543754453950928,
+          "r2": 0.6342243752520857
+        }
+      },
+      "ridge_interval": {
+        "target": 0.9,
+        "half_width": 0.731527247787676,
+        "coverage": 0.825,
+        "n_covered": 33,
+        "n": 40,
+        "method": "split conformal absolute residual; temporal shift can invalidate nominal coverage"
+      },
+      "leave_district_out_future": [
+        {
+          "district": "East Godavari",
+          "state": "Andhra Pradesh",
+          "n": 2,
+          "mae": 1.1376098695146197,
+          "rmse": 1.34270610005819,
+          "r2": -4.708070031830506
+        },
+        {
+          "district": "West Godavari",
+          "state": "Andhra Pradesh",
+          "n": 2,
+          "mae": 0.9621259779816209,
+          "rmse": 1.114466213944337,
+          "r2": -4.87739401609833
+        },
+        {
+          "district": "Kamrup",
+          "state": "Assam",
+          "n": 2,
+          "mae": 0.6567010287824255,
+          "rmse": 0.6659933177759482,
+          "r2": -6.7488249582141195
+        },
+        {
+          "district": "Nagaon",
+          "state": "Assam",
+          "n": 2,
+          "mae": 0.3929876561848853,
+          "rmse": 0.5281213486703443,
+          "r2": -9.32590274994804
+        },
+        {
+          "district": "Nalanda",
+          "state": "Bihar",
+          "n": 2,
+          "mae": 0.4680124419358156,
+          "rmse": 0.4881796229596949,
+          "r2": -39.03938834811776
+        },
+        {
+          "district": "Bilaspur",
+          "state": "Chhattisgarh",
+          "n": 2,
+          "mae": 0.3204549300269519,
+          "rmse": 0.3839082935474468,
+          "r2": -0.3737249337788615
+        },
+        {
+          "district": "Durg",
+          "state": "Chhattisgarh",
+          "n": 2,
+          "mae": 0.5457030995443303,
+          "rmse": 0.620907888554395,
+          "r2": -0.42631260472204935
+        },
+        {
+          "district": "Raipur",
+          "state": "Chhattisgarh",
+          "n": 2,
+          "mae": 0.09863274535406152,
+          "rmse": 0.09935794338926598,
+          "r2": -40.09053450382784
+        },
+        {
+          "district": "Karnal",
+          "state": "Haryana",
+          "n": 2,
+          "mae": 0.4628559194033326,
+          "rmse": 0.5863673994281201,
+          "r2": -9.144532929317363
+        },
+        {
+          "district": "Amritsar",
+          "state": "Punjab",
+          "n": 2,
+          "mae": 0.3479467918083172,
+          "rmse": 0.43468451674442193,
+          "r2": -52339.89448679477
+        },
+        {
+          "district": "Ludhiana",
+          "state": "Punjab",
+          "n": 2,
+          "mae": 0.6304141011210034,
+          "rmse": 0.8616117408528521,
+          "r2": -35.816841498486575
+        },
+        {
+          "district": "Thanjavur",
+          "state": "Tamil Nadu",
+          "n": 2,
+          "mae": 0.1624088438992879,
+          "rmse": 0.18682076339064416,
+          "r2": -1.2864661974567073
+        },
+        {
+          "district": "Tiruchirappalli",
+          "state": "Tamil Nadu",
+          "n": 2,
+          "mae": 0.9049192170944462,
+          "rmse": 1.0141684509191415,
+          "r2": -184.06525796221152
+        },
+        {
+          "district": "Nalgonda",
+          "state": "Telangana",
+          "n": 2,
+          "mae": 0.24257294008623553,
+          "rmse": 0.2524816342958366,
+          "r2": -17.31283414441158
+        },
+        {
+          "district": "Bareilly",
+          "state": "Uttar Pradesh",
+          "n": 2,
+          "mae": 0.4441457228595016,
+          "rmse": 0.46658806770712263,
+          "r2": -52.150494366861835
+        },
+        {
+          "district": "Gorakhpur",
+          "state": "Uttar Pradesh",
+          "n": 2,
+          "mae": 0.07758453231954421,
+          "rmse": 0.10199927662724782,
+          "r2": 0.01933712579113911
+        },
+        {
+          "district": "Varanasi",
+          "state": "Uttar Pradesh",
+          "n": 2,
+          "mae": 0.34770320035061486,
+          "rmse": 0.39413395931214057,
+          "r2": -1.1547611273481424
+        },
+        {
+          "district": "Birbhum",
+          "state": "West Bengal",
+          "n": 2,
+          "mae": 0.2172597876133331,
+          "rmse": 0.22029994805399106,
+          "r2": -3.3603752936898124
+        },
+        {
+          "district": "Burdwan",
+          "state": "West Bengal",
+          "n": 2,
+          "mae": 0.15738619173109103,
+          "rmse": 0.17786262275534917,
+          "r2": -27.614494950228185
+        },
+        {
+          "district": "Midnapore",
+          "state": "West Bengal",
+          "n": 2,
+          "mae": 0.07972385936593662,
+          "rmse": 0.08615157010420278,
+          "r2": -19.238990057657674
+        }
+      ]
+    },
+    {
+      "partitions": {
+        "train": {
+          "n": 148,
+          "years": [
+            2000,
+            2001,
+            2002,
+            2003,
+            2004,
+            2005,
+            2006
+          ]
+        },
+        "validation": {
+          "n": 40,
+          "years": [
+            2007,
+            2008
+          ]
+        },
+        "calibration": {
+          "n": 40,
+          "years": [
+            2009,
+            2010
+          ]
+        },
+        "test": {
+          "n": 39,
+          "years": [
+            2011,
+            2012
+          ]
+        }
+      },
+      "previous_year_yield": {
+        "n": 39,
+        "mae": 0.47359230769230776,
+        "rmse": 0.6653043338703475,
+        "r2": 0.2724262266322178
+      },
+      "training_mean": {
+        "n": 39,
+        "mae": 0.640479902979903,
+        "rmse": 0.8617432662781345,
+        "r2": -0.22065273280268705
+      },
+      "ridge_ablations": {
+        "weather": {
+          "alpha": 0.1,
+          "n": 39,
+          "mae": 0.6267864346233379,
+          "rmse": 0.7120730366251279,
+          "r2": 0.16653875018644826
+        },
+        "soil": {
+          "alpha": 0.1,
+          "n": 39,
+          "mae": 0.549432129990691,
+          "rmse": 0.688213899103311,
+          "r2": 0.2214559150247114
+        },
+        "historical": {
+          "alpha": 0.1,
+          "n": 39,
+          "mae": 0.41794458658361744,
+          "rmse": 0.5555140472515061,
+          "r2": 0.4927449006915524
+        },
+        "all": {
+          "alpha": 0.1,
+          "n": 39,
+          "mae": 0.4738830920417796,
+          "rmse": 0.5969253295220344,
+          "r2": 0.41429848624923693
+        }
+      },
+      "ridge_interval": {
+        "target": 0.9,
+        "half_width": 0.9950034265508236,
+        "coverage": 0.9487179487179487,
+        "n_covered": 37,
+        "n": 39,
+        "method": "split conformal absolute residual; temporal shift can invalidate nominal coverage"
+      },
+      "leave_district_out_future": [
+        {
+          "district": "East Godavari",
+          "state": "Andhra Pradesh",
+          "n": 2,
+          "mae": 0.9583361657401711,
+          "rmse": 1.2339880445184974,
+          "r2": -1.8735502982966006
+        },
+        {
+          "district": "West Godavari",
+          "state": "Andhra Pradesh",
+          "n": 2,
+          "mae": 0.9155758524041463,
+          "rmse": 0.9178236820339205,
+          "r2": -1.3723116839667
+        },
+        {
+          "district": "Kamrup",
+          "state": "Assam",
+          "n": 2,
+          "mae": 0.31512817974574114,
+          "rmse": 0.41503522725766595,
+          "r2": -2.1865739829311606
+        },
+        {
+          "district": "Nagaon",
+          "state": "Assam",
+          "n": 2,
+          "mae": 0.3550004165069335,
+          "rmse": 0.414623261019738,
+          "r2": -4.740690309885226
+        },
+        {
+          "district": "Nalanda",
+          "state": "Bihar",
+          "n": 2,
+          "mae": 1.1418765636997597,
+          "rmse": 1.2245760797300962,
+          "r2": -99.91695374556453
+        },
+        {
+          "district": "Bilaspur",
+          "state": "Chhattisgarh",
+          "n": 2,
+          "mae": 0.35280019746053837,
+          "rmse": 0.35561206160019576,
+          "r2": -21.06791013605145
+        },
+        {
+          "district": "Durg",
+          "state": "Chhattisgarh",
+          "n": 2,
+          "mae": 0.4584299587057068,
+          "rmse": 0.46501750954556087,
+          "r2": -5.688969828791225
+        },
+        {
+          "district": "Raipur",
+          "state": "Chhattisgarh",
+          "n": 2,
+          "mae": 0.37958097485138786,
+          "rmse": 0.40139140698842124,
+          "r2": -0.1730737367311217
+        },
+        {
+          "district": "Karnal",
+          "state": "Haryana",
+          "n": 2,
+          "mae": 0.16119601426451902,
+          "rmse": 0.19931878106726847,
+          "r2": -0.49895171741685984
+        },
+        {
+          "district": "Amritsar",
+          "state": "Punjab",
+          "n": 2,
+          "mae": 0.7540902361309361,
+          "rmse": 0.7869882744981589,
+          "r2": -23.05786484151489
+        },
+        {
+          "district": "Ludhiana",
+          "state": "Punjab",
+          "n": 2,
+          "mae": 1.0999555235128473,
+          "rmse": 1.1474055426125367,
+          "r2": -60.847664315036745
+        },
+        {
+          "district": "Thanjavur",
+          "state": "Tamil Nadu",
+          "n": 2,
+          "mae": 0.824395889943309,
+          "rmse": 0.8341307281578618,
+          "r2": -1.469485111470866
+        },
+        {
+          "district": "Tiruchirappalli",
+          "state": "Tamil Nadu",
+          "n": 2,
+          "mae": 0.9840935968489393,
+          "rmse": 1.0353289196445639,
+          "r2": -0.5220388576703798
+        },
+        {
+          "district": "Nalgonda",
+          "state": "Telangana",
+          "n": 1,
+          "mae": 0.1395511151325719,
+          "rmse": 0.1395511151325719,
+          "r2": null
+        },
+        {
+          "district": "Bareilly",
+          "state": "Uttar Pradesh",
+          "n": 2,
+          "mae": 0.4186824963982787,
+          "rmse": 0.4312769501923712,
+          "r2": -8.095789904994524
+        },
+        {
+          "district": "Gorakhpur",
+          "state": "Uttar Pradesh",
+          "n": 2,
+          "mae": 0.5446029683528266,
+          "rmse": 0.5467977650322948,
+          "r2": -131.51536657919624
+        },
+        {
+          "district": "Varanasi",
+          "state": "Uttar Pradesh",
+          "n": 2,
+          "mae": 0.10843414727558343,
+          "rmse": 0.14360308277535752,
+          "r2": -0.8181441409408334
+        },
+        {
+          "district": "Birbhum",
+          "state": "West Bengal",
+          "n": 2,
+          "mae": 0.063352199085982,
+          "rmse": 0.08851166127454319,
+          "r2": -4.3547365075514
+        },
+        {
+          "district": "Burdwan",
+          "state": "West Bengal",
+          "n": 2,
+          "mae": 0.30104498324923834,
+          "rmse": 0.33211039134008996,
+          "r2": -58.23840118805567
+        },
+        {
+          "district": "Midnapore",
+          "state": "West Bengal",
+          "n": 2,
+          "mae": 0.14778722768734665,
+          "rmse": 0.14893874960928774,
+          "r2": -4.562483005920521
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "regional soil proxies, no measured satellite inputs in this dataset",
+    "weather normals in legacy dataset construction use 2000\u20132010; early rolling results have retrospective climate context",
+    "historical lag publication timing is assumed, not verified",
+    "not an operational pre-season forecast; no deployed checkpoint changed"
+  ]
+}

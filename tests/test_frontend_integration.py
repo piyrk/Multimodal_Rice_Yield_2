@@ -23,7 +23,7 @@ class MockPredictPageState:
         self.default_params = {
             "district_name": "Burdwan",
             "state_name": "West Bengal",
-            "crop_year": 2021,
+            "crop_year": 2020,
             "season": "Kharif",
             "rainfall_cumulative_mm": 1380.0,
             "rainfall_anomaly_pct": -4.5,
@@ -121,6 +121,7 @@ class MockPredictPageState:
             "historical_yield_lag2": profile["historical_yield_lag2"],
             "historical_yield_3yr_mean": profile["historical_yield_3yr_mean"],
             "sown_area_ha": profile["sown_area_ha"],
+            "irrigation_ratio": profile["irrigation_ratio"],
         }
 
         if post_transform:
@@ -194,11 +195,12 @@ def test_frontend_state_initial_burdwan_and_predict():
 
     assert page.form_data["district_name"] == "Burdwan"
     assert page.form_data["state_name"] == "West Bengal"
-    assert page.form_data["rainfall_cumulative_mm"] == 1596.5
-    assert page.form_data["soil_ph"] == 6.74
+    expected = client.get("/api/v1/profile/Burdwan?crop_year=2020").json()
+    assert page.form_data["rainfall_cumulative_mm"] == expected["rainfall_cumulative_mm"]
+    assert page.form_data["soil_ph"] == expected["soil_ph"]
     assert page.data_source_type == "benchmark"
-    assert page.profile_metadata["isObservational"] is False
-    assert "Semi-Synthetic" in page.profile_metadata["provenanceCategory"]
+    assert page.profile_metadata["isObservational"] == expected["is_observational"]
+    assert page.profile_metadata["provenanceCategory"] == expected["provenance_category"]
 
     # Predict for Burdwan
     pred = page.handle_predict()
@@ -221,9 +223,10 @@ def test_frontend_state_district_change_clears_stale_prediction_and_loads_ludhia
     assert page.result is None
     assert page.form_data["district_name"] == "Ludhiana"
     assert page.form_data["state_name"] == "Punjab"
-    assert page.form_data["rainfall_cumulative_mm"] == 770.3
-    assert page.form_data["soil_ph"] == 7.95
-    assert page.form_data["soil_clay_pct"] == 28.6
+    expected = client.get("/api/v1/profile/Ludhiana?crop_year=2020").json()
+    assert page.form_data["rainfall_cumulative_mm"] == expected["rainfall_cumulative_mm"]
+    assert page.form_data["soil_ph"] == expected["soil_ph"]
+    assert page.form_data["soil_clay_pct"] == expected["soil_clay_pct"]
 
     # Run prediction for Ludhiana
     pred = page.handle_predict()

@@ -2,6 +2,8 @@
 
 from typing import Dict, Any
 import logging
+import os
+from starlette.responses import JSONResponse
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
@@ -17,8 +19,7 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI):
     """Initializes models on startup."""
     logger.info("Initializing ClimateRice-AI Model Services...")
-    service = ModelService.get_instance()
-    service.load_artifacts()
+    ModelService.get_instance()
     yield
     logger.info("Shutting down ClimateRice-AI API server...")
 
@@ -39,11 +40,10 @@ app = FastAPI(
 # which reflected ANY origin — verified live with a foreign Origin header.)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[
-        "https://frontend-gilt-chi-35.vercel.app",
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-    ],
+    allow_origins=[origin.strip() for origin in os.getenv(
+        "CORS_ORIGINS",
+        "https://frontend-gilt-chi-35.vercel.app,http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
+    ).split(",") if origin.strip()],
     allow_credentials=False,
     allow_methods=["GET", "POST", "OPTIONS"],
     allow_headers=["Content-Type"],
@@ -55,18 +55,48 @@ app.add_middleware(
 MAX_BODY_BYTES = 1_000_000
 
 
-@app.middleware("http")
-async def limit_body_size(request, call_next):
-    if request.method == "POST":
-        length = request.headers.get("content-length")
-        if length is not None and int(length) > MAX_BODY_BYTES:
-            from fastapi.responses import JSONResponse
+class RequestBodyLimit:
+    """Bound the actual body, including requests without Content-Length."""
+    def __init__(self, app):
+        self.app = app
 
-            return JSONResponse(
-                status_code=413,
-                content={"detail": "Request body too large (limit 1 MB)."},
-            )
-    return await call_next(request)
+    async def __call__(self, scope, receive, send):
+        if scope["type"] != "http" or scope["method"] != "POST":
+            return await self.app(scope, receive, send)
+        headers = dict(scope.get("headers", []))
+        length = headers.get(b"content-length")
+        if length is not None:
+            try:
+                declared = int(length)
+                if declared < 0:
+                    raise ValueError()
+            except ValueError:
+                return await JSONResponse({"detail": "Invalid Content-Length"}, 400)(scope, receive, send)
+            if declared > MAX_BODY_BYTES:
+                return await JSONResponse({"detail": "Request body too large"}, 413)(scope, receive, send)
+        chunks, size = [], 0
+        while True:
+            message = await receive()
+            if message["type"] == "http.disconnect":
+                return
+            body = message.get("body", b"")
+            size += len(body)
+            if size > MAX_BODY_BYTES:
+                return await JSONResponse({"detail": "Request body too large"}, 413)(scope, receive, send)
+            chunks.append(body)
+            if not message.get("more_body", False):
+                break
+        payload = b"".join(chunks)
+        delivered = False
+        async def replay():
+            nonlocal delivered
+            if not delivered:
+                delivered = True
+                return {"type": "http.request", "body": payload, "more_body": False}
+            return await receive()
+        return await self.app(scope, replay, send)
+
+app.add_middleware(RequestBodyLimit)
 
 # Include API Router
 app.include_router(api_router)
