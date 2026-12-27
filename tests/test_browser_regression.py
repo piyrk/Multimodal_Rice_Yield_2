@@ -173,7 +173,7 @@ def test_decimal_input_submission_with_precision(driver):
     
     # Verify result displays the current default district Krishna
     district_heading = driver.find_element(By.XPATH, "//*[contains(text(), 'Prediction Result')]/following-sibling::h2")
-    assert "Krishna" in district_heading.text
+    assert district_heading.text.strip().casefold() == "krishna"
 
 
 def test_district_change_synchronization_and_stale_invalidation(driver):
@@ -224,7 +224,7 @@ def test_district_change_synchronization_and_stale_invalidation(driver):
         EC.presence_of_element_located((By.XPATH, "//*[contains(text(), 'Prediction Result')]"))
     )
     district_heading = driver.find_element(By.XPATH, "//*[contains(text(), 'Prediction Result')]/following-sibling::h2")
-    assert "Ludhiana" in district_heading.text
+    assert district_heading.text.strip().casefold() == "ludhiana"
 
 
 def test_scenario_presets_and_manual_edit_invalidation(driver):
