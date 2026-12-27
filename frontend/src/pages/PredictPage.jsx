@@ -352,7 +352,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
         temp_max_deg_c: Math.max(prev.temp_max_deg_c, 37.5),
         extreme_heat_days: Math.max(prev.extreme_heat_days, 16),
         consecutive_dry_days: Math.max(prev.consecutive_dry_days, 22),
-        ndvi_mean: 0.48,
+        ndvi_mean: Math.min(0.48, prev.ndvi_peak),
         ndvi_anomaly: -2.1,
         ndwi_mean: 0.05,
       }),

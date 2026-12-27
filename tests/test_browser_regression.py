@@ -142,11 +142,18 @@ def test_decimal_input_submission_with_precision(driver):
     # Set high-precision value: 0.7672
     peak = driver.find_element(By.XPATH, "//label[contains(text(), 'Peak NDVI')]/following-sibling::input")
     # Preserve physical consistency with the new high-precision mean.
-    from selenium.webdriver.common.keys import Keys
-    peak.send_keys(Keys.CONTROL, "a")
-    peak.send_keys("0.95")
-    ndvi_input.send_keys(Keys.CONTROL, "a")
-    ndvi_input.send_keys("0.7672")
+    def set_numeric_input(element, value):
+        # React-controlled type=number inputs can normalize partially typed
+        # decimals. Use the native value setter and real input event to send
+        # a complete decimal exactly as paste/autofill would.
+        driver.execute_script("""
+            const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set;
+            setter.call(arguments[0], arguments[1]);
+            arguments[0].dispatchEvent(new Event('input', {bubbles: true}));
+        """, element, value)
+    set_numeric_input(peak, "0.95")
+    set_numeric_input(ndvi_input, "0.7672")
+    assert float(ndvi_input.get_attribute("value")) == 0.7672
     
     # Check browser validity in live DOM
     is_valid = driver.execute_script("return arguments[0].validity.valid;", ndvi_input)
