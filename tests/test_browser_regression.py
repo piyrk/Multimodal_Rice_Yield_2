@@ -174,6 +174,9 @@ def test_decimal_input_submission_with_precision(driver):
     # Verify result displays the current default district Krishna
     district_heading = driver.find_element(By.XPATH, "//*[contains(text(), 'Prediction Result')]/following-sibling::h2")
     assert district_heading.text.strip().casefold() == "krishna"
+    assert "Illustrative model spread" in driver.page_source
+    assert "Legacy API response" not in driver.page_source
+    assert "Coverage has not been validated" in driver.page_source
 
 
 def test_district_change_synchronization_and_stale_invalidation(driver):
