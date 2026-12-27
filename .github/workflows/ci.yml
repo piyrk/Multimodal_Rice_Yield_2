@@ -8,6 +8,7 @@ jobs:
   python:
     runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
         backend: [observational, benchmark]
     env:
@@ -22,6 +23,29 @@ jobs:
           pip install -r backend/requirements.txt pytest==8.3.5 httpx==0.28.1
       - run: python -m pytest -q tests/test_api.py tests/test_models.py tests/test_preprocessing.py tests/test_features.py tests/test_frontend_integration.py tests/test_reliability.py
       - run: python scripts/evaluate_reliability.py --out /tmp/reliability.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+        working-directory: frontend
+      - name: Run real Chrome browser regression tests
+        run: |
+          pip install selenium==4.34.2
+          python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000 > /tmp/climaterice-api.log 2>&1 &
+          api_pid=$!
+          (cd frontend && npm run dev -- --host 127.0.0.1 --strictPort) > /tmp/climaterice-ui.log 2>&1 &
+          ui_pid=$!
+          trap 'kill "$api_pid" "$ui_pid" 2>/dev/null || true; cat /tmp/climaterice-api.log /tmp/climaterice-ui.log' EXIT
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:8000/api/v1/ready && curl --fail --silent http://127.0.0.1:5173/ > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:8000/api/v1/ready
+          python -m pytest -q tests/test_browser_regression.py
   frontend:
     runs-on: ubuntu-latest
     steps:

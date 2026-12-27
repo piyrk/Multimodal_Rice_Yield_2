@@ -843,36 +843,15 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                     disabled={formData.season === 'Rabi'}
                     className="w-full bg-stone-50 border border-stone-300 rounded-lg px-2.5 py-1.5 text-stone-900 focus:bg-white focus:ring-2 focus:ring-brand-600 text-xs font-medium cursor-pointer disabled:opacity-60"
                   >
-                    <option value={2026}>2026 (Season Estimate)</option>
-                    <option value={2025}>2025 (Season Estimate)</option>
-                    <option value={2024}>2024 (Recorded Season)</option>
-                    <option value={2023}>2023 (Recorded Season)</option>
-                    <option value={2022}>2022 (Recorded Season)</option>
-                    <option value={2021}>2021 (Benchmark Baseline)</option>
-                    <option value={2020}>2020 (Benchmark)</option>
-                    <option value={2019}>2019 (Benchmark)</option>
-                    <option value={2018}>2018 (Benchmark)</option>
-                    <option value={2017}>2017 (Benchmark)</option>
-                    <option value={2016}>2016 (Benchmark)</option>
-                    <option value={2015}>2015 (Benchmark)</option>
-                    <option value={2014}>2014 (Benchmark)</option>
-                    <option value={2013}>2013 (Benchmark)</option>
-                    <option value={2012}>2012 (Benchmark)</option>
-                    <option value={2011}>2011 (Benchmark)</option>
-                    <option value={2010}>2010 (Benchmark)</option>
-                    <option value={2009}>2009 (Benchmark)</option>
-                    <option value={2008}>2008 (Benchmark)</option>
-                    <option value={2007}>2007 (Benchmark)</option>
-                    <option value={2006}>2006 (Benchmark)</option>
-                    <option value={2005}>2005 (Benchmark)</option>
-                    <option value={2004}>2004 (Benchmark)</option>
-                    <option value={2003}>2003 (Benchmark)</option>
-                    <option value={2002}>2002 (Benchmark)</option>
-                    <option value={2001}>2001 (Benchmark)</option>
-                    <option value={2000}>2000 (Benchmark)</option>
+                    {Array.from({ length: 27 }, (_, i) => 2026 - i).map(year => {
+                      const hasSeason = !!SEASON_ESTIMATES?.[String(year)]?.[formData.district_name];
+                      const hasPanel = !!PANEL_PROFILES?.[String(year)]?.[formData.district_name];
+                      const kind = hasSeason ? (year >= 2025 ? 'Season Estimate' : 'Recorded Season') : hasPanel ? 'Recorded Panel' : 'Check Benchmark Availability';
+                      return <option key={year} value={year}>{year} ({kind})</option>;
+                    })}
                   </select>
                   <span className="text-[10px] text-stone-500 block mt-0.5">
-                    Measured seasons 2022–2026 use real NASA POWER weather as model inputs, with measured MODIS satellite data as season context — 2022–2024 are completed recorded seasons (official yields compared on the Dashboard tracker); 2025–2026 are season estimates. Benchmark years 2000–2020 (2021 = baseline profile).
+                    Season and panel records are labelled by district and year. Missing records are checked against the benchmark; unavailable years cannot be predicted automatically.
                   </span>
                 </div>
               </div>
@@ -889,7 +868,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                     ) : (
                       <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-300">
                         <CheckCircle aria-hidden="true" className="h-3 w-3 text-emerald-700" />
-                        <span>Calibrated Benchmark Profile ({formData.state_name})</span>
+                        <span>{dataSourceType === 'unavailable' ? 'Profile unavailable' : profileLoading ? 'Loading profile' : seasonEstimateYear ? 'Mixed-provenance season inputs' : profileMetadata?.isObservational ? 'Recorded panel inputs' : 'Benchmark / scenario inputs'} ({formData.state_name})</span>
                       </span>
                     )}
                     <span className="text-stone-900 font-bold">

@@ -182,7 +182,7 @@ class ModelService:
         The 5 satellite fields of the 26-field request are dropped (the
         observational schema has no satellite branch). irrigation_ratio --
         the 5th historical feature -- comes from the request, else from the
-        district profile in REPRESENTATIVE_DISTRICTS, else a 0.75 default.
+        district profile in REPRESENTATIVE_DISTRICTS, or is required explicitly for unknown districts.
         Uses 40 MC passes and the same per-payload deterministic seeding as
         the benchmark path so repeated calls are reproducible.
         """
@@ -207,8 +207,9 @@ class ModelService:
 
         inputs_torch = {}
         for branch, cols in FEATURE_GROUPS.items():
-            arr = np.array([[values[c] for c in cols]], dtype=np.float64)
-            arr = self.obs_branch_scalers[branch].transform(arr)
+            scaler = self.obs_branch_scalers[branch]
+            arr = pd.DataFrame([[values[c] for c in cols]], columns=cols, dtype=np.float64)
+            arr = scaler.transform(arr if hasattr(scaler, "feature_names_in_") else arr.to_numpy())
             inputs_torch[branch] = torch.tensor(arr, dtype=torch.float32).to(self.device)
 
         import hashlib
@@ -236,11 +237,10 @@ class ModelService:
         return round(float(preds.mean()), 2), round(float(preds.std()), 3), attn_dict
 
     def predict(self, req: PredictionRequest) -> PredictionResponse:
-        """Executes full multimodal inference pipeline with calibrated uncertainty."""
+        """Executes the selected model with an illustrative uncalibrated spread."""
         # Validate crop season against current model capabilities
         season_val = req.season.value if hasattr(req.season, "value") else str(req.season)
         if season_val == "Rabi":
-            from fastapi import HTTPException
             raise HTTPException(
                 status_code=422,
                 detail=(

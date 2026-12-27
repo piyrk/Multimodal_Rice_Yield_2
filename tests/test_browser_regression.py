@@ -9,7 +9,7 @@ Validates:
 6. End-to-end form submission with full decimal precision
 """
 
-import time
+import os
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.options import Options
@@ -17,7 +17,7 @@ from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait, Select
 from selenium.webdriver.support import expected_conditions as EC
 
-BASE_URL = "http://localhost:5173"
+BASE_URL = os.getenv("CLIMATERICE_TEST_URL", "http://localhost:5173")
 
 
 @pytest.fixture(scope="module")
@@ -28,9 +28,10 @@ def driver():
     options.add_argument("--disable-dev-shm-usage")
     options.add_argument("--disable-gpu")
     options.add_argument("--window-size=1400,1000")
+    options.add_argument("--force-prefers-reduced-motion")
     
     driver = webdriver.Chrome(options=options)
-    driver.implicitly_wait(5)
+    driver.implicitly_wait(0)
     yield driver
     driver.quit()
 
@@ -45,7 +46,7 @@ def navigate_to_predict(driver):
     predict_nav.click()
     # Wait for Predict page header
     WebDriverWait(driver, 10).until(
-        EC.presence_of_element_located((By.XPATH, "//h1[contains(text(), 'Yield Prediction Studio')]"))
+        EC.visibility_of_element_located((By.XPATH, "//h1[contains(text(), 'Yield Prediction Studio')]"))
     )
 
 
@@ -110,18 +111,17 @@ def test_predict_page_loads_and_verifies_provenance_labels(driver):
     """
     navigate_to_predict(driver)
     
-    # Wait for profile badge: "Calibrated Benchmark Profile"
+    # The current default is the Krishna 2026 mixed-provenance season,
+    # not the obsolete Burdwan 2021 benchmark default.
     badge = WebDriverWait(driver, 10).until(
-        EC.presence_of_element_located((By.XPATH, "//*[contains(text(), 'Calibrated Benchmark Profile')]"))
+        EC.visibility_of_element_located((By.XPATH, "//*[contains(text(), 'Mixed-provenance season inputs')]"))
     )
-    assert badge is not None
-    
-    # Check Crop Year dropdown labels
+    assert badge.is_displayed()
     year_select = driver.find_element(By.XPATH, "//label[contains(text(), 'Crop Year')]/following-sibling::select")
     options = [opt.text for opt in Select(year_select).options]
-    
-    assert any("2020 (Calibrated Benchmark)" in opt for opt in options), "2020 should have Calibrated Benchmark label"
-    assert not any("(Observed)" in opt for opt in options), "No year should have false '(Observed)' label"
+    assert any("2026 (Season Estimate)" in opt for opt in options)
+    assert any(opt.startswith("2020 (") for opt in options)
+    assert not any("Calibrated Benchmark" in opt for opt in options)
 
 
 def test_decimal_input_submission_with_precision(driver):
@@ -140,7 +140,12 @@ def test_decimal_input_submission_with_precision(driver):
     assert ndvi_input.get_attribute("step") == "any", "Mean NDVI step MUST be 'any'"
     
     # Set high-precision value: 0.7672
-    ndvi_input.clear()
+    peak = driver.find_element(By.XPATH, "//label[contains(text(), 'Peak NDVI')]/following-sibling::input")
+    # Preserve physical consistency with the new high-precision mean.
+    from selenium.webdriver.common.keys import Keys
+    peak.send_keys(Keys.CONTROL, "a")
+    peak.send_keys("0.95")
+    ndvi_input.send_keys(Keys.CONTROL, "a")
     ndvi_input.send_keys("0.7672")
     
     # Check browser validity in live DOM
@@ -150,6 +155,7 @@ def test_decimal_input_submission_with_precision(driver):
     # Submit prediction
     submit_btn = driver.find_element(By.XPATH, "//button[@type='submit']")
     assert submit_btn.is_enabled()
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", submit_btn)
     submit_btn.click()
     
     # Wait for prediction result card
@@ -158,9 +164,9 @@ def test_decimal_input_submission_with_precision(driver):
     )
     assert result_heading is not None
     
-    # Verify result displays district Burdwan
+    # Verify result displays the current default district Krishna
     district_heading = driver.find_element(By.XPATH, "//*[contains(text(), 'Prediction Result')]/following-sibling::h2")
-    assert "Burdwan" in district_heading.text
+    assert "Krishna" in district_heading.text
 
 
 def test_district_change_synchronization_and_stale_invalidation(driver):
@@ -172,10 +178,11 @@ def test_district_change_synchronization_and_stale_invalidation(driver):
     """
     navigate_to_predict(driver)
     
-    # 1. Produce an initial prediction for Burdwan
+    # 1. Produce an initial prediction for Krishna
     submit_btn = WebDriverWait(driver, 10).until(
         EC.element_to_be_clickable((By.XPATH, "//button[@type='submit']"))
     )
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", submit_btn)
     submit_btn.click()
     
     WebDriverWait(driver, 10).until(
@@ -185,6 +192,7 @@ def test_district_change_synchronization_and_stale_invalidation(driver):
     # 2. Change target district to Ludhiana
     district_select = driver.find_element(By.XPATH, "//label[contains(text(), 'Target District')]/following-sibling::select")
     select_obj = Select(district_select)
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", district_select)
     select_obj.select_by_value("Ludhiana")
     
     # 3. Check stale prediction result is IMMEDIATELY cleared
@@ -192,7 +200,7 @@ def test_district_change_synchronization_and_stale_invalidation(driver):
     assert len(results) == 0, "Previous prediction result card MUST be cleared when district changes"
     
     # 4. Wait for Ludhiana profile to load (State name changes to Punjab)
-    state_input = driver.find_element(By.XPATH, "//label[contains(text(), 'State Name')]/following-sibling::input")
+    state_input = driver.find_element(By.XPATH, "//label[contains(text(), 'State / Province')]/following-sibling::select")
     WebDriverWait(driver, 10).until(
         lambda d: state_input.get_attribute("value") == "Punjab"
     )
@@ -201,6 +209,7 @@ def test_district_change_synchronization_and_stale_invalidation(driver):
     submit_btn = WebDriverWait(driver, 10).until(
         EC.element_to_be_clickable((By.XPATH, "//button[@type='submit']"))
     )
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", submit_btn)
     submit_btn.click()
     
     # 6. Verify result card shows Ludhiana
@@ -231,6 +240,7 @@ def test_scenario_presets_and_manual_edit_invalidation(driver):
     
     # Submit prediction
     submit_btn = driver.find_element(By.XPATH, "//button[@type='submit']")
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", submit_btn)
     submit_btn.click()
     
     WebDriverWait(driver, 10).until(
@@ -245,7 +255,9 @@ def test_scenario_presets_and_manual_edit_invalidation(driver):
     
     # Now manually edit an input (e.g. cumulative rain)
     rain_cum_input = driver.find_element(By.XPATH, "//label[contains(text(), 'Cumulative Rain (mm)')]/following-sibling::input")
-    rain_cum_input.clear()
+    from selenium.webdriver.common.keys import Keys
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", rain_cum_input)
+    rain_cum_input.send_keys(Keys.CONTROL, "a")
     rain_cum_input.send_keys("500")
     
     # Prediction result should be invalidated
