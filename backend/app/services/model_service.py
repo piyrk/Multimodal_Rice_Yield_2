@@ -11,8 +11,7 @@ import torch
 
 from src.models.multimodal_fusion import ClimateRiceFusionNet
 from src.preprocessing.pipeline import PreprocessingPipeline
-from src.explainability.shap_explainer import ClimateRiceExplainer
-from backend.app.schemas.prediction import PredictionRequest, PredictionResponse, FactorAttribution
+from backend.app.schemas.prediction import PredictionRequest, PredictionResponse
 
 logger = logging.getLogger(__name__)
 
@@ -39,13 +38,10 @@ class ModelService:
 
         self.pipeline: Optional[PreprocessingPipeline] = None
         self.fusion_model: Optional[ClimateRiceFusionNet] = None
-        self.xgb_model: Any = None
-        self.explainer: Optional[ClimateRiceExplainer] = None
         self.metadata: Dict[str, Any] = {}
         self.benchmark_data: Dict[str, Any] = {}
         self.statistical_data: Dict[str, Any] = {}
         self.historical_df: Optional[pd.DataFrame] = None
-        self.calibration_data: Dict[str, Any] = {}
         self.conformal_multiplier: float = 1.96
         self.calibrated_coverage_pct = None
         self.calibration_method = "Uncalibrated MC-dropout spread (not a confidence interval)"
@@ -69,89 +65,63 @@ class ModelService:
         return cls._instance
 
     def load_artifacts(self) -> None:
-        """Loads all serialized models, preprocessors, and benchmark files."""
-        try:
-            meta_path = os.path.join(self.models_dir, "model_metadata.json")
-            if os.path.exists(meta_path):
-                with open(meta_path, "r") as f:
-                    self.metadata = json.load(f)
+        """Load required model artifacts separately from optional display data."""
+        def load_json(path, default):
+            try:
+                if os.path.exists(path):
+                    with open(path, encoding="utf-8") as file:
+                        return json.load(file)
+            except Exception:
+                logger.exception("Cannot load display artifact %s", path)
+            return default
 
-            prep_path = os.path.join(self.models_dir, "preprocessor.joblib")
-            if os.path.exists(prep_path):
-                self.pipeline = joblib.load(prep_path)
-                logger.info("Loaded preprocessor from %s", prep_path)
-
-            weights_path = os.path.join(self.models_dir, "climate_rice_fusion_net.pt")
-            if os.path.exists(weights_path) and self.pipeline is not None:
-                modality_dims = {mod: len(cols) for mod, cols in self.pipeline.modalities.items()}
-                state_dict = torch.load(weights_path, map_location=self.device)
-                
-                # Dynamically infer dense_hidden from state_dict to prevent shape mismatch on checkpoint change
-                if "prediction_head.0.weight" in state_dict and "prediction_head.4.weight" in state_dict:
-                    h1 = state_dict["prediction_head.0.weight"].shape[0]
-                    h2 = state_dict["prediction_head.4.weight"].shape[0]
-                    dense_hidden = [h1, h2]
-                else:
-                    dense_hidden = self.metadata.get("dense_hidden", [64, 32])
-                
-                embed_dim = self.metadata.get("architecture", {}).get("embed_dim", self.metadata.get("embed_dim", 24))
-                dropout = self.metadata.get("architecture", {}).get("dropout", self.metadata.get("dropout", 0.15 if dense_hidden == [48, 24] else 0.20))
-
-                self.fusion_model = ClimateRiceFusionNet(
-                    modality_dims=modality_dims, embed_dim=embed_dim, dense_hidden=dense_hidden, dropout=dropout
-                )
-                self.fusion_model.load_state_dict(state_dict)
-                self.fusion_model.to(self.device)
-                self.fusion_model.eval()
-                logger.info("Loaded ClimateRiceFusionNet weights from %s (arch: embed=%d, head=%s)", weights_path, embed_dim, dense_hidden)
-
-            xgb_path = os.path.join(self.models_dir, "xgboost_baseline.joblib")
-            if os.path.exists(xgb_path):
-                self.xgb_model = joblib.load(xgb_path)
-
-            exp_path = os.path.join(self.models_dir, "explainer.joblib")
-            if os.path.exists(exp_path):
-                self.explainer = joblib.load(exp_path)
-
-            ablation_path = os.path.join(self.exp_dir, "ablation_benchmark.json")
-            if os.path.exists(ablation_path):
-                with open(ablation_path, "r") as f:
-                    self.benchmark_data = json.load(f)
-
-            stat_path = os.path.join(self.exp_dir, "statistical_validation.json")
-            if os.path.exists(stat_path):
-                with open(stat_path, "r") as f:
-                    self.statistical_data = json.load(f)
-
-            raw_csv = "data/raw/harmonized_rice_multimodal.csv"
-            if os.path.exists(raw_csv):
+        self.metadata = load_json(os.path.join(self.models_dir, "model_metadata.json"), {})
+        self.benchmark_data = load_json(os.path.join(self.exp_dir, "ablation_benchmark.json"), {})
+        self.statistical_data = load_json(os.path.join(self.exp_dir, "statistical_validation.json"), {})
+        raw_csv = "data/raw/harmonized_rice_multimodal.csv"
+        if os.path.exists(raw_csv):
+            try:
                 self.historical_df = pd.read_csv(raw_csv)
+            except Exception:
+                logger.exception("Cannot load benchmark history")
+        self.season_estimates = (
+            load_json("data/season_estimates.json", {}) or
+            load_json("frontend/src/data/seasonEstimates.json", {})
+        )
+        self.panel_profiles = (
+            load_json("data/panel_profiles.json", {}) or
+            load_json("frontend/src/data/panelProfiles.json", {})
+        )
 
-            # Load season estimates (2025/2026) if available
-            self.season_estimates = {}
-            for se_path in ["data/season_estimates.json", "frontend/src/data/seasonEstimates.json"]:
-                if os.path.exists(se_path):
-                    with open(se_path, "r", encoding="utf-8") as f_se:
-                        self.season_estimates = json.load(f_se)
-                    logger.info("Loaded season estimates from %s", se_path)
-                    break
-
-            # Load recorded panel profiles (2000-2021) if available
-            self.panel_profiles = {}
-            for pp_path in ["data/panel_profiles.json", "frontend/src/data/panelProfiles.json"]:
-                if os.path.exists(pp_path):
-                    with open(pp_path, "r", encoding="utf-8") as f_pp:
-                        self.panel_profiles = json.load(f_pp)
-                    logger.info("Loaded panel profiles from %s", pp_path)
-                    break
-
-            # Flag-gated observational backend (runs last so its calibration
-            # constants override the benchmark C1 values when active)
-        except Exception:
-            logger.exception("Optional benchmark/profile artifact loading failed")
-        # Independent of optional benchmark artifacts. Never switch backends silently.
+        # Only deserialize artifacts needed by the explicitly selected model.
         if self.model_backend == "observational":
             self._load_observational_artifacts()
+            return
+        self.pipeline = None
+        self.fusion_model = None
+        try:
+            prep_path = os.path.join(self.models_dir, "preprocessor.joblib")
+            weights_path = os.path.join(self.models_dir, "climate_rice_fusion_net.pt")
+            pipeline = joblib.load(prep_path)
+            modality_dims = {mod: len(cols) for mod, cols in pipeline.modalities.items()}
+            state_dict = torch.load(weights_path, map_location=self.device, weights_only=True)
+            architecture = self.metadata.get("architecture", {})
+            if "prediction_head.0.weight" in state_dict and "prediction_head.4.weight" in state_dict:
+                dense_hidden = [state_dict["prediction_head.0.weight"].shape[0],
+                                state_dict["prediction_head.4.weight"].shape[0]]
+            else:
+                dense_hidden = architecture.get("dense_hidden", self.metadata.get("dense_hidden", [64, 32]))
+            embed_dim = architecture.get("embed_dim", self.metadata.get("embed_dim", 24))
+            dropout = architecture.get("dropout", self.metadata.get("dropout", 0.15 if dense_hidden == [48, 24] else 0.20))
+            net = ClimateRiceFusionNet(modality_dims=modality_dims, embed_dim=embed_dim,
+                                      dense_hidden=dense_hidden, dropout=dropout)
+            net.load_state_dict(state_dict)
+            net.to(self.device).eval()
+            self.pipeline = pipeline
+            self.fusion_model = net
+            logger.info("Benchmark model loaded")
+        except Exception:
+            logger.exception("Benchmark artifacts could not be loaded; predictions unavailable")
 
     def _load_observational_artifacts(self) -> None:
         """Loads the H3 observational checkpoint (P2 panel) for the flag-gated backend.
@@ -182,7 +152,7 @@ class ModelService:
                     raise ValueError(f"Observational scaler shape mismatch: {branch}")
             branch_dims = {b: len(cols) for b, cols in FEATURE_GROUPS.items()}
             net = ObservationalFusionNet(branch_dims=branch_dims, embed_dim=16, dropout=0.20)
-            net.load_state_dict(torch.load(weights_path, map_location=self.device))
+            net.load_state_dict(torch.load(weights_path, map_location=self.device, weights_only=True))
             net.to(self.device)
             self.obs_model = net
 

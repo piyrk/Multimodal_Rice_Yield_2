@@ -58,7 +58,7 @@ not a validated pre-season operational forecast. No new neural weights promoted.
 - The season refresh rejects responses without observational model identity.
   Deploy the new API before running the refresh. Stored historical ranges are
   explicitly not independently validated.
-- Direct dependencies are pinned as a proposed environment; CI must verify
+- Direct dependencies are pinned as a proposed environment; the observational scaler pickle records scikit-learn 1.9.1 and the benchmark preprocessor records 1.9.0. CI must verify
   checkpoint compatibility. The full binary-artifact test suite and browser
   build need a connected package registry / complete checkout.
 
