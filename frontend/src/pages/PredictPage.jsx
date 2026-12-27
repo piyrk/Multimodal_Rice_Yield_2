@@ -1324,13 +1324,13 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                 <div className="py-2.5 flex items-center justify-between">
                   <div>
                     <span className="text-stone-600 font-medium block">Illustrative model spread</span>
-                    <span className="text-[10px] text-stone-400">Mean &plusmn; {result.interval_multiplier ?? "unknown"}&middot;&sigma; (not calibrated)</span>
+                    <span className="text-[10px] text-stone-400">{Number.isFinite(result.interval_multiplier) ? `Mean ± ${result.interval_multiplier}·σ (not calibrated)` : 'Legacy API response — multiplier not reported'}</span>
                   </div>
                   <span className="font-mono font-bold text-stone-900">
                     {result.predictive_interval?.[0]} — {result.predictive_interval?.[1]} t/ha
                   </span>
                 </div>
-                {/* Interval range bar: band = calibrated interval, tick = estimate (0–8 t/ha scale) */}
+                {/* Interval range bar: band = illustrative spread, tick = estimate (0–8 t/ha scale) */}
                 <div className="py-2.5">
                   <div className="relative h-2.5 rounded-full bg-stone-200/80">
                     <div
@@ -1366,7 +1366,7 @@ export default function PredictPage({ locations = [], initialDistrict = null }) 
                   <span>Uncertainty limitations</span>
                 </div>
                 <p>
-                  {result.calibration_method}. Coverage has not been validated for this exact model and inference protocol. Do not use this spread as a guaranteed forecast range.
+                  {Number.isFinite(result.interval_multiplier) ? result.calibration_method : 'The deployed backend did not report the uncertainty multiplier; update the backend before relying on the spread'}. Coverage has not been validated for this exact model and inference protocol. Do not use this spread as a guaranteed forecast range.
                 </p>
               </div>
 
