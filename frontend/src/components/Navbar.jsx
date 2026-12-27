@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 export default function Navbar({ activeTab, setActiveTab, healthInfo }) {
-  const isOnline = healthInfo?.status === 'healthy';
+  const isLegacy = healthInfo?.status === 'healthy' && (!healthInfo.model_version || !healthInfo.model_backend);
+  const isOnline = healthInfo?.status === 'healthy' && healthInfo.models_loaded === true && !isLegacy;
   const isChecking = healthInfo === null || healthInfo?.status === 'waking';
 
   // After ~4 s of checking, the backend is almost certainly cold-starting:
@@ -89,6 +90,11 @@ export default function Navbar({ activeTab, setActiveTab, healthInfo }) {
               <div className="flex items-center space-x-1.5 text-ink font-bold text-[11px] font-mono">
                 <span className="h-2 w-2 rounded-full bg-amber-400 animate-pulse"></span>
                 <span className="hidden sm:inline">{slowCheck ? 'Waking server… (~30–60 s)' : 'Connecting…'}</span>
+              </div>
+            ) : isLegacy ? (
+              <div title="Backend is reachable but does not report the current model metadata. Redeploy the API." className="flex items-center space-x-1.5 text-amber-800 font-bold text-[11px] font-mono">
+                <span aria-hidden="true" className="h-2 w-2 rounded-full bg-amber-500"></span>
+                <span>API outdated</span>
               </div>
             ) : isOnline ? (
               <div className="flex items-center space-x-1.5 text-ink font-bold text-[11px] font-mono">
